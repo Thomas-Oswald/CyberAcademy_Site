@@ -143,7 +143,10 @@ final class AdminCourseController extends AbstractController
         ]);
 
         if ($commentCount > 0) {
-            $this->addFlash('warning', 'Impossible de supprimer cette formation : elle possède des commentaires.');
+            $this->addFlash(
+                'warning',
+                'Cette formation possède des commentaires et ne peut pas être supprimée. Vous pouvez toutefois la masquer pour la retirer du catalogue public.'
+            );
 
             return $this->redirectToRoute('app_admin_courses');
         }
