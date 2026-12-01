@@ -3,13 +3,13 @@
 {% block title %}Modifier mon profil - CyberAcademy{% endblock %}
 
 {% block body %}
-<section class="bg-base-100 px-4 py-10">
-    <div class="mx-auto max-w-xl">
-        <h1 class="mb-6 text-3xl font-bold">Modifier mon profil</h1>
+    <section class="bg-base-100 px-4 py-10">
+        <div class="mx-auto max-w-xl">
+            <h1 class="mb-6 text-3xl font-bold">Modifier mon profil</h1>
 
-        <div class="card border border-base-300 bg-base-200">
-            <div class="card-body">
-                {{ form_start(profileForm) }}
+            <div class="card border border-base-300 bg-base-200">
+                <div class="card-body">
+                    {{ form_start(profileForm) }}
                     {{ form_errors(profileForm) }}
 
                     <div class="mb-4">
@@ -24,6 +24,28 @@
                         {{ form_errors(profileForm.lastName) }}
                     </div>
 
+                    <div class="mb-4">
+                        {{ form_label(profileForm.email) }}
+                        {{ form_widget(profileForm.email, {
+                            'attr': {'class': 'input mt-2 w-full'}
+                        }) }}
+                        {{ form_errors(profileForm.email) }}
+                    </div>
+
+                    <div class="mb-6">
+                        {{ form_label(profileForm.imageFile) }}
+                        {{ form_widget(profileForm.imageFile, {
+                            'attr': {'class': 'file-input mt-2 w-full'}
+                        }) }}
+                        {{ form_errors(profileForm.imageFile) }}
+
+                        <p class="mt-2 text-xs text-base-content/60">
+                            Formats acceptés : JPG, PNG et WebP.
+                            Taille maximale : 2 Mo.
+                            Laissez ce champ vide pour conserver votre photo actuelle.
+                        </p>
+                    </div>
+                    
                     <div class="flex gap-3">
                         <button type="submit" class="btn btn-primary">
                             <i data-lucide="save" class="size-4" aria-hidden="true"></i>
@@ -34,9 +56,9 @@
                             Retour au profil
                         </a>
                     </div>
-                {{ form_end(profileForm) }}
+                    {{ form_end(profileForm) }}
+                </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 {% endblock %}
