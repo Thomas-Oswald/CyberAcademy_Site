@@ -54,15 +54,24 @@
                                     {{ comment.createdAt|date('d/m/Y à H:i') }}
                                 </span>
                             </td>
-
                             <td>
-                                {% if comment.isDisabled %}
-                                    <span class="badge badge-error badge-outline">Masqué</span>
+                                {% if comment.isDisabled and comment.reformulatedAt %}
+                                    <span class="badge badge-warning badge-outline">
+                                        Reformulé — À valider
+                                    </span>
+                                    <span class="mt-1 block text-xs text-base-content/60">
+                                        {{ comment.reformulatedAt|date('d/m/Y à H:i') }}
+                                    </span>
+                                {% elseif comment.isDisabled %}
+                                    <span class="badge badge-error badge-outline">
+                                        Masqué — À reformuler
+                                    </span>
                                 {% else %}
-                                    <span class="badge badge-success badge-outline">Visible</span>
+                                    <span class="badge badge-success badge-outline">
+                                        Visible
+                                    </span>
                                 {% endif %}
                             </td>
-
                             <td class="text-right">
                                 <form
                                     method="post"

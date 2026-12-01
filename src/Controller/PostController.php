@@ -151,6 +151,10 @@ final class PostController extends AbstractController
                         $entityManager->persist($comment);
                     }
 
+                    if ($isCorrection) {
+                        $comment->setReformulatedAt(new \DateTimeImmutable());
+                    }
+
                     $entityManager->flush();
 
                     $this->addFlash(

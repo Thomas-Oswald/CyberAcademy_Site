@@ -38,6 +38,9 @@ class Comment
     #[ORM\Column]
     private ?\DateTimeImmutable $createdAt = null;
 
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeImmutable $reformulatedAt = null;
+
     #[ORM\Column]
     private ?bool $isDisabled = false;
 
@@ -122,6 +125,18 @@ class Comment
     public function setCourse(?Course $course): static
     {
         $this->course = $course;
+
+        return $this;
+    }
+
+    public function getReformulatedAt(): ?\DateTimeImmutable
+    {
+        return $this->reformulatedAt;
+    }
+
+    public function setReformulatedAt(?\DateTimeImmutable $reformulatedAt): static
+    {
+        $this->reformulatedAt = $reformulatedAt;
 
         return $this;
     }

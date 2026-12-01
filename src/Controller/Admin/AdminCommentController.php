@@ -52,7 +52,13 @@ final class AdminCommentController extends AbstractController
             throw $this->createAccessDeniedException('Jeton CSRF invalide.');
         }
 
-        $comment->setIsDisabled(!$comment->isDisabled());
+        $willBeDisabled = !$comment->isDisabled();
+
+        $comment->setIsDisabled($willBeDisabled);
+
+        if ($willBeDisabled) {
+            $comment->setReformulatedAt(null);
+        }
 
         $entityManager->flush();
 

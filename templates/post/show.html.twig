@@ -167,11 +167,18 @@
 
                                 <div>
                                     <p class="font-semibold">Votre commentaire a été masqué</p>
-                                    <p class="mt-1 text-sm">
-                                        Un administrateur a masqué votre commentaire.
-                                        Merci de le reformuler en respectant les règles de CyberAcademy.
-                                        Votre avis restera masqué jusqu'à sa réactivation par un administrateur.
-                                    </p>
+                                    {% if userComment.reformulatedAt %}
+                                        <p class="mt-1 text-sm">
+                                            Votre commentaire corrigé a bien été transmis.
+                                            Il reste masqué en attendant sa validation par un administrateur.
+                                        </p>
+                                    {% else %}
+                                        <p class="mt-1 text-sm">
+                                            Un administrateur a masqué votre commentaire.
+                                            Merci de le reformuler en respectant les règles de CyberAcademy.
+                                            Votre avis restera masqué jusqu'à sa réactivation.
+                                        </p>
+                                    {% endif %}
                                 </div>
                             </div>
                         {% endif %}
