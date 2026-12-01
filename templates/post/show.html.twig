@@ -19,7 +19,7 @@
             <div class="tabs tabs-border mt-10">
 
                 {# PROFIL #}
-                <input type="radio" name="course_tabs" class="tab" aria-label="Profil" checked="checked">
+                <input type="radio" name="course_tabs" class="tab" aria-label="Profil" {{ not (userComment and userComment.isDisabled) ? 'checked' : '' }}>
                 <div class="tab-content border border-base-300 bg-base-200 p-6">
                     <h2 class="mb-4 text-xl font-bold">Présentation de la formation</h2>
 
@@ -157,7 +157,7 @@
                 </div>
 
                 {# DONNER MON AVIS #}
-                <input type="radio" name="course_tabs" class="tab" aria-label="Mon avis">
+                <input type="radio" name="course_tabs" class="tab" aria-label="Mon avis" {{ userComment and userComment.isDisabled ? 'checked' : '' }}>
                 <div class="tab-content border border-base-300 bg-base-200 p-6">
                     {# FORMULAIRE DE COMMENTAIRE #}
                     {% if commentForm %}
