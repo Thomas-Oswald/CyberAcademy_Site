@@ -92,7 +92,15 @@
                         {% for course in courses %}
                             <article class="card overflow-hidden border border-base-300 bg-base-200">
                                 <div class="relative">
-                                    <img src="{{ asset('images/' ~ course.image) }}" alt="Illustration : {{ course.category }}" class="h-40 w-full object-cover" loading="lazy">
+                                    {% if course.image %}
+                                        <img src="{{ asset('images/' ~ course.image) }}" alt="Illustration : {{ course.category }}" class="h-40 w-full object-cover" loading="lazy">
+                                    {% else %}
+                                        <div class="flex h-40 w-full flex-col items-center justify-center gap-2 bg-base-300 text-base-content/50">
+                                            <i data-lucide="image-off" class="size-8" aria-hidden="true"></i>
+                                            <span class="text-xs font-medium">Aucune illustration</span>
+                                        </div>
+                                    {% endif %}
+
                                     <span class="badge badge-primary badge-sm absolute top-3 left-3">
                                         {{ course.category }}
                                     </span>

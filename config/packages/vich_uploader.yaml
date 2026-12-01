@@ -5,19 +5,25 @@ vich_uploader:
 
     mappings:
         users:
-            uri_prefix: /images/avatar
+            uri_prefix: /assets/images/avatar
             upload_destination: "%kernel.project_dir%/assets/images/avatar"
             namer: Vich\UploaderBundle\Naming\SmartUniqueNamer
+            delete_on_update: false
+            delete_on_remove: false
 
         course_images:
             uri_prefix: /assets/images
             upload_destination: "%kernel.project_dir%/assets/images"
             namer: Vich\UploaderBundle\Naming\SmartUniqueNamer
+            delete_on_update: false
+            delete_on_remove: false
 
         course_programs:
             uri_prefix: /assets/programs
             upload_destination: "%kernel.project_dir%/assets/programs"
             namer: Vich\UploaderBundle\Naming\SmartUniqueNamer
+            delete_on_update: false
+            delete_on_remove: false
 
         news_images:
             uri_prefix: /assets/images
