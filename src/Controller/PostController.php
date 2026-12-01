@@ -12,31 +12,58 @@ use App\Entity\User;
 use App\Form\CommentType;
 use App\Repository\CommentRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use App\Entity\Course;
+use App\Repository\CategoryRepository;
 
 
 final class PostController extends AbstractController
 {
-    #[Route('/post', name: 'app_post')]
-    public function index(Request $request, CourseRepository $repository): Response
-    {
-        $category = (string) $request->query->get('category', 'all');
-        $courses = $this->getCourses($repository, $category);
 
-        // Catégories
+    #[Route('/post', name: 'app_post')]
+    public function index(
+        Request $request,
+        CourseRepository $repository,
+        CategoryRepository $categoryRepository
+    ): Response {
+        // Récupérer toutes les formations publiées avec leurs relations.
+        $publishedCourses = $repository->findPublishedWithRelations();
+
+        // Construire les catégories depuis la base de données.
         $categories = [
-            'all' => ['name' => 'Toutes les spécialités', 'count' => 6],
-            'hacking' => ['name' => 'Hacking', 'count' => 2],
-            'implants' => ['name' => 'Implants cybernétiques', 'count' => 1],
-            'infiltration' => ['name' => 'Infiltration', 'count' => 1],
-            'survie' => ['name' => 'Survie urbaine', 'count' => 1],
-            'ia' => ['name' => 'Intelligence artificielle', 'count' => 1],
+            'all' => [
+                'name' => 'Toutes les spécialités',
+                'count' => count($publishedCourses),
+            ],
         ];
 
-        // Récupération des filtres
-        $category = (string) $request->query->get('category', 'all');
+        foreach ($categoryRepository->findBy([], ['name' => 'ASC']) as $category) {
+            $key = 'category_' . $category->getId();
+
+            $categories[$key] = [
+                'name' => $category->getName(),
+                'count' => 0,
+            ];
+        }
+
+        // Calculer le nombre de formations publiées par catégorie.
+        foreach ($publishedCourses as $course) {
+            $key = 'category_' . $course->getCategory()->getId();
+
+            if (isset($categories[$key])) {
+                ++$categories[$key]['count'];
+            }
+        }
+
+        // Récupération des filtres.
+        $selectedCategory = (string) $request->query->get('category', 'all');
         $levels = $request->query->all('levels');
         $search = trim((string) $request->query->get('q', ''));
         $sort = (string) $request->query->get('sort', 'default');
+
+        // Préparer les formations pour l'affichage.
+        $courses = $this->getCourses($publishedCourses, $selectedCategory);
+
+        // Filtrage des formations
 
         // Filtrage des formations
         $courses = array_filter($courses, static function (array $course) use ($levels, $search): bool {
@@ -66,7 +93,7 @@ final class PostController extends AbstractController
         return $this->render('post/index.html.twig', [
             'courses' => $courses,
             'categories' => $categories,
-            'selectedCategory' => $category,
+            'selectedCategory' => $selectedCategory,
             'selectedLevels' => $levels,
             'search' => $search,
             'sort' => $sort,
@@ -140,7 +167,6 @@ final class PostController extends AbstractController
             }
         }
 
-
         $comments = $commentRepository->findBy(
             [
                 'course' => $course,
@@ -167,43 +193,32 @@ final class PostController extends AbstractController
         ]);
     }
 
-
-
-    private function getCourses(CourseRepository $repository, string $selectedCategory = 'all'): array
-    {
-        // Correspondance avec les filtres existants
-        $categorySlugs = [
-            'Hacking' => 'hacking',
-            'Implants cybernétiques' => 'implants',
-            'Infiltration' => 'infiltration',
-            'Survie urbaine' => 'survie',
-            'Intelligence artificielle' => 'ia',
-        ];
-
-        // Récupérer les formations publiées depuis la bdd
-        $categoryName = array_search($selectedCategory, $categorySlugs, true);
-
-        if ($selectedCategory === 'all') {
-            $courses = $repository->findBy(
-                ['isPublished' => true],
-                ['createdAt' => 'DESC']
-            );
-        } elseif ($categoryName !== false) {
-            $courses = $repository->findByCategory($categoryName);
-        } else {
-            $courses = [];
-        }
-
+    /**
+     * @param Course[] $publishedCourses
+     */
+    private function getCourses(
+        array $publishedCourses,
+        string $selectedCategory = 'all'
+    ): array {
         $results = [];
 
-        foreach ($courses as $course) {
-            $category = $course->getCategory()->getName();
+        foreach ($publishedCourses as $course) {
+            $category = $course->getCategory();
+
+            // Filtrer par l'identifiant de la catégorie.
+            $categoryKey = 'category_' . $category->getId();
+
+            if (
+                $selectedCategory !== 'all'
+                && $selectedCategory !== $categoryKey
+            ) {
+                continue;
+            }
 
             $results[] = [
                 'name' => $course->getName(),
                 'slug' => $course->getSlug(),
-                'category' => $category,
-                'categorySlug' => $categorySlugs[$category] ?? '',
+                'category' => $category->getName(),
                 'level' => $course->getLevel()->getName(),
                 'duration' => $course->getDuration(),
                 'price' => $course->getPrice(),

@@ -18,6 +18,23 @@ class CourseRepository extends ServiceEntityRepository
     }
 
 
+    /**
+     * @return Course[]
+     */
+    public function findPublishedWithRelations(): array
+    {
+        return $this->createQueryBuilder('course')
+            ->innerJoin('course.category', 'category')
+            ->addSelect('category')
+            ->innerJoin('course.level', 'level')
+            ->addSelect('level')
+            ->andWhere('course.isPublished = :published')
+            ->setParameter('published', true)
+            ->orderBy('course.createdAt', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
+
     public function findByCategory(string $name): array
     {
         return $this->createQueryBuilder('p')
@@ -40,30 +57,4 @@ class CourseRepository extends ServiceEntityRepository
             ->orderBy('c.createdAt', 'DESC')
             ->getQuery();
     }
-
-
-    //    /**
-    //     * @return Course[] Returns an array of Course objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('c')
-    //            ->andWhere('c.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('c.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
-
-    //    public function findOneBySomeField($value): ?Course
-    //    {
-    //        return $this->createQueryBuilder('c')
-    //            ->andWhere('c.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
 }
