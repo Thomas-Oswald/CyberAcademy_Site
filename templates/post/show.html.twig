@@ -15,70 +15,6 @@
                 </ul>
             </div>
 
-            {# PRÉSENTATION DE LA FORMATION #}
-            <div class="grid gap-6 lg:grid-cols-3">
-
-                {# IMAGE #}
-                <div class="relative lg:col-span-2">
-                    {% if course.image %}
-                        <img src="{{ asset('images/' ~ course.image) }}" alt="{{ course.name }}" class="h-72 w-full rounded-lg border border-base-300 object-cover sm:h-96">
-                    {% else %}
-                        <div class="flex h-72 w-full flex-col items-center justify-center gap-3 rounded-lg border border-base-300 bg-base-200 text-base-content/50 sm:h-96">
-                            <i data-lucide="image-off" class="size-12" aria-hidden="true"></i>
-                            <span class="text-sm font-medium">Aucune illustration disponible</span>
-                        </div>
-                    {% endif %}
-
-                    <span class="badge badge-primary absolute top-4 left-4">
-                        {{ course.category.name }}
-                    </span>
-                </div>
-
-                {# INFORMATIONS #}
-                <aside class="card border border-base-300 bg-base-200">
-                    <div class="card-body">
-                        <p class="text-xs font-bold uppercase text-primary">
-                            Formation // CyberAcademy
-                        </p>
-
-                        <h1 class="text-2xl font-bold">
-                            {{ course.name }}
-                        </h1>
-
-                        <p class="text-sm text-base-content/70">
-                            {{ course.smallDescription }}
-                        </p>
-
-                        <p class="mt-4 text-3xl font-bold">
-                            {{ course.price }} €
-                        </p>
-
-                        <a href="{{ path('app_post') }}" class="btn btn-primary">
-                            Retour aux formations
-                        </a>
-
-                        <div class="divider"></div>
-
-                        <dl class="space-y-3 text-sm">
-                            <div class="flex justify-between gap-4">
-                                <dt class="text-base-content/60">Durée</dt>
-                                <dd class="font-semibold">{{ course.duration }}</dd>
-                            </div>
-
-                            <div class="flex justify-between gap-4">
-                                <dt class="text-base-content/60">Catégorie</dt>
-                                <dd class="font-semibold">{{ course.category.name }}</dd>
-                            </div>
-
-                            <div class="flex justify-between gap-4">
-                                <dt class="text-base-content/60">Niveau</dt>
-                                <dd class="font-semibold" title="{{ course.level.prerequisites }}">{{ course.level.name }}</dd>
-                            </div>
-                        </dl>
-                    </div>
-                </aside>
-            </div>
-
             {# ONGLETS DAISYUI #}
             <div class="tabs tabs-border mt-10">
 
@@ -87,32 +23,75 @@
                 <div class="tab-content border border-base-300 bg-base-200 p-6">
                     <h2 class="mb-4 text-xl font-bold">Présentation de la formation</h2>
 
+
+                    {# PRÉSENTATION DE LA FORMATION #}
+                    <div class="grid gap-6 lg:grid-cols-3">
+
+                        {# IMAGE #}
+                        <div class="relative lg:col-span-2">
+                            {% if course.image %}
+                                <img src="{{ asset('images/' ~ course.image) }}" alt="{{ course.name }}" class="h-72 w-full rounded-lg border border-base-300 object-cover sm:h-96">
+                            {% else %}
+                                <div class="flex h-72 w-full flex-col items-center justify-center gap-3 rounded-lg border border-base-300 bg-base-200 text-base-content/50 sm:h-96">
+                                    <i data-lucide="image-off" class="size-12" aria-hidden="true"></i>
+                                    <span class="text-sm font-medium">Aucune illustration disponible</span>
+                                </div>
+                            {% endif %}
+
+                            <span class="badge badge-primary absolute top-4 left-4">
+                                {{ course.category.name }}
+                            </span>
+                        </div>
+
+                        {# INFORMATIONS #}
+                        <aside class="card border border-base-300 bg-base-200">
+                            <div class="card-body">
+                                <p class="text-xs font-bold uppercase text-primary">
+                                    Formation // CyberAcademy
+                                </p>
+
+                                <h1 class="text-2xl font-bold">
+                                    {{ course.name }}
+                                </h1>
+
+                                <p class="text-sm text-base-content/70">
+                                    {{ course.smallDescription }}
+                                </p>
+
+                                <p class="mt-4 text-3xl font-bold">
+                                    {{ course.price }} €
+                                </p>
+
+                                <a href="{{ path('app_post') }}" class="btn btn-primary">
+                                    Retour aux formations
+                                </a>
+
+                                <div class="divider"></div>
+
+                                <dl class="space-y-3 text-sm">
+                                    <div class="flex justify-between gap-4">
+                                        <dt class="text-base-content/60">Durée</dt>
+                                        <dd class="font-semibold">{{ course.duration }}</dd>
+                                    </div>
+
+                                    <div class="flex justify-between gap-4">
+                                        <dt class="text-base-content/60">Catégorie</dt>
+                                        <dd class="font-semibold">{{ course.category.name }}</dd>
+                                    </div>
+
+                                    <div class="flex justify-between gap-4">
+                                        <dt class="text-base-content/60">Niveau</dt>
+                                        <dd class="font-semibold" title="{{ course.level.prerequisites }}">{{ course.level.name }}</dd>
+                                    </div>
+                                </dl>
+                            </div>
+                        </aside>
+                    </div>
+
                     <p class="text-sm leading-7 text-base-content/70">
                         Cette formation te permet de découvrir et de développer
                         des compétences dans le domaine {{ course.category.name }}.
                     </p>
-
-                    <div class="mt-6 grid gap-4 sm:grid-cols-2">
-                        <div class="rounded-lg border border-base-300 p-4">
-                            <p class="text-xs uppercase text-base-content/60">Domaine</p>
-                            <p class="mt-2 font-semibold">{{ course.category.name }}</p>
-                        </div>
-
-                        <div class="rounded-lg border border-base-300 p-4">
-                            <p class="text-xs uppercase text-base-content/60">Prérequis</p>
-                            <p class="mt-2 font-semibold">{{ course.level.prerequisites }}</p>
-                        </div>
-
-                        <div class="rounded-lg border border-base-300 p-4">
-                            <p class="text-xs uppercase text-base-content/60">Niveau</p>
-                            <p class="mt-2 font-semibold">{{ course.level.name }}</p>
-                        </div>
-
-                        <div class="rounded-lg border border-base-300 p-4">
-                            <p class="text-xs uppercase text-base-content/60">Durée</p>
-                            <p class="mt-2 font-semibold">{{ course.duration }} de formation</p>
-                        </div>
-                    </div>
                 </div>
 
                 {# DESCRIPTION #}
