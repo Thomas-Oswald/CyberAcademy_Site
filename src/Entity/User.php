@@ -11,6 +11,7 @@ use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\HttpFoundation\File\File;
 use Vich\UploaderBundle\Mapping\Attribute as Vich;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\UniqueConstraint(name: 'UNIQ_IDENTIFIER_EMAIL', fields: ['email'])]
@@ -48,6 +49,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?string $imageName = null;
 
     #[Vich\UploadableField(mapping: 'users', fileNameProperty: 'imageName')]
+    #[Assert\Image(
+        maxSize: '2M',
+        mimeTypes: ['image/jpeg', 'image/png', 'image/webp'],
+        maxSizeMessage: 'Votre image ne peut pas dépasser 2 Mo.',
+        mimeTypesMessage: 'Veuillez sélectionner une image JPG, PNG ou WebP.'
+    )]
     private ?File $imageFile = null;
 
     #[ORM\Column]
@@ -143,7 +150,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
         // Exclure le fichier temporaire de la session
         unset($data["\0" . self::class . "\0imageFile"]);
-        
+
         $data["\0" . self::class . "\0password"] = hash('crc32c', $this->password);
 
         return $data;

@@ -44,7 +44,7 @@
                     {{ form_errors(registrationForm.email) }}
                 </div>
 
-                 {# MOT DE PASSE #}
+                {# MOT DE PASSE #}
                 <div class="mt-4">
                     {{ form_label(registrationForm.plainPassword.first) }}
                     {{ form_widget(registrationForm.plainPassword.first, {'attr': {'class': 'input w-full mt-2'}}) }}
@@ -65,6 +65,9 @@
                         'attr': {'class': 'file-input w-full mt-2'}
                     }) }}
                     {{ form_errors(registrationForm.imageFile) }}
+                    <p class="mt-1 text-xs text-base-content/60">
+                        Formats acceptés : JPG, PNG et WebP. Taille maximale : 2 Mo.
+                    </p>
                 </div>
 
                 <div class="mt-4">

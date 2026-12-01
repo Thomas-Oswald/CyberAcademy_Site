@@ -39,6 +39,9 @@ class RegistrationFormType extends AbstractType
                 'allow_delete' => false,
                 'download_uri' => false,
                 'asset_helper' => true,
+                'attr' => [
+                    'accept' => 'image/jpeg,image/png,image/webp',
+                ],
             ])
             ->add('agreeTerms', CheckboxType::class, [
                 'mapped' => false,
