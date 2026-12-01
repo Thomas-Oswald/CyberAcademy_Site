@@ -21,18 +21,33 @@ class Course
     private ?int $id = null;
 
     #[ORM\Column(length: 120)]
+    #[Assert\NotBlank(message: 'Veuillez saisir le nom de la formation.', normalizer: 'trim')]
+    #[Assert\Length(
+        max: 120,
+        maxMessage: 'Le nom ne peut pas dépasser {{ limit }} caractères.'
+    )]
     private ?string $name = null;
 
     #[ORM\Column(type: Types::TEXT)]
+    #[Assert\NotBlank(message: 'Veuillez saisir une description courte.', normalizer: 'trim')]
     private ?string $smallDescription = null;
 
     #[ORM\Column(type: Types::TEXT)]
+    #[Assert\NotBlank(message: 'Veuillez saisir une description complète.', normalizer: 'trim')]
     private ?string $fullDescription = null;
 
     #[ORM\Column(length: 60)]
+    #[Assert\NotBlank(message: 'Veuillez saisir la durée de la formation.', normalizer: 'trim')]
+    #[Assert\Length(max: 60)]
     private ?string $duration = null;
 
     #[ORM\Column(type: Types::DECIMAL, precision: 10, scale: 2)]
+    #[Assert\NotBlank(message: 'Veuillez saisir un prix.')]
+    #[Assert\PositiveOrZero(message: 'Le prix ne peut pas être négatif.')]
+    #[Assert\LessThanOrEqual(
+        value: '99999999.99',
+        message: 'Le prix dépasse le montant maximal autorisé.'
+    )]
     private ?string $price = null;
 
     #[ORM\Column]
@@ -71,10 +86,12 @@ class Course
 
     #[ORM\ManyToOne(inversedBy: 'courses')]
     #[ORM\JoinColumn(nullable: false)]
+    #[Assert\NotNull(message: 'Veuillez sélectionner une catégorie.')]
     private ?Category $category = null;
 
     #[ORM\ManyToOne(inversedBy: 'courses')]
     #[ORM\JoinColumn(nullable: false)]
+    #[Assert\NotNull(message: 'Veuillez sélectionner un niveau.')]
     private ?Level $level = null;
 
     /**
