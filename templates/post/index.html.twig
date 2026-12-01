@@ -1,0 +1,134 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Formations - CyberAcademy{% endblock %}
+
+{% block body %}
+    {# Présentation du catalogue #}
+    <section class="bg-base-200">
+        <div class="grid lg:grid-cols-2">
+            <div class="p-8 lg:p-16">
+                <p class="text-sm font-bold uppercase text-primary">
+                    Catalogue // Niveau d'accès public
+                </p>
+                <h1 class="mt-4 text-4xl font-black">
+                    Choisis ta <span class="text-primary">spécialité</span>
+                </h1>
+                <p class="mt-4 text-base-content/70">
+                    Parcours notre catalogue de formations et filtre
+                    par discipline ou niveau. Chaque compétence est
+                    une nouvelle porte vers le futur.
+                </p>
+            </div>
+            <img src="{{ asset('images/hero-cyberacademy.webp') }}" alt="" class="h-64 w-full object-cover lg:h-full">
+        </div>
+    </section>
+
+    {# Les catégories et formations seront ajoutées ici #}
+
+    {# CATALOGUE DES FORMATIONS #}
+    <section class="bg-base-100 py-10">
+        <div class="mx-auto max-w-7xl px-4">
+
+            <form method="get" action="{{ path('app_post') }}" class="gap-6 lg:flex" onchange="this.requestSubmit()">
+
+                {# FILTRES #}
+                <aside class="mb-6 rounded-lg border border-base-300 bg-base-200 p-4 lg:mb-0 lg:w-56 lg:shrink-0">
+                    <h2 class="mb-4 text-sm font-bold uppercase">Catégories</h2>
+
+                    <div class="space-y-2">
+                        {% for slug, category in categories %}
+                            <label class="flex cursor-pointer items-center justify-between rounded p-2 text-sm focus-within:ring-2 focus-within:ring-primary {{ selectedCategory == slug ? 'bg-primary/10 text-primary' : 'text-base-content/70 hover:bg-base-300' }}">
+                                <input type="radio" name="category" value="{{ slug }}" class="sr-only" {{ selectedCategory == slug ? 'checked' : '' }}>
+                                <span>{{ category.name }}</span>
+                                <span class="text-xs opacity-60">{{ category.count }}</span>
+                            </label>
+                        {% endfor %}
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <h2 class="mb-4 text-sm font-bold uppercase">Niveaux</h2>
+
+                    <div class="space-y-3">
+                        {% for level in ['Débutant', 'Intermédiaire', 'Avancé'] %}
+                            <label class="flex cursor-pointer items-center gap-3 text-sm text-base-content/70">
+                                <input type="checkbox" name="levels[]" value="{{ level }}" class="checkbox checkbox-primary checkbox-sm" {{ level in selectedLevels ? 'checked' : '' }}>
+                                {{ level }}
+                            </label>
+                        {% endfor %}
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <p class="text-xs text-base-content/50">
+                        Retrouve ici toutes les disciplines et les niveaux disponibles.
+                    </p>
+                </aside>
+
+                {# LISTE DES FORMATIONS #}
+                <div class="min-w-0 flex-1">
+
+                    {# RECHERCHE ET TRI #}
+                    <div class="mb-4 flex flex-col gap-3 sm:flex-row">
+                        {# RECHERCHE AUTOMATIQUE #}
+                        <input type="search" name="q" value="{{ search }}" placeholder="Rechercher une formation..." aria-label="Rechercher une formation" class="input w-full bg-base-200" oninput="clearTimeout(this.timer); this.timer = setTimeout(() => this.form.requestSubmit(), 500)">
+                            
+                        <div class="relative w-full sm:w-48">
+                            <select name="sort" aria-label="Trier les formations" class="select w-full appearance-none bg-base-200 bg-none pr-10">
+                                <option value="default" {{ sort == 'default' ? 'selected' : '' }}>Par défaut</option>
+                                <option value="price_asc" {{ sort == 'price_asc' ? 'selected' : '' }}>Prix croissant</option>
+                                <option value="price_desc" {{ sort == 'price_desc' ? 'selected' : '' }}>Prix décroissant</option>
+                            </select>
+                            <i data-lucide="chevron-down" class="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-base-content/70" aria-hidden="true"></i>
+                        </div>
+                    </div>
+
+                    <p class="mb-4 text-xs uppercase text-base-content/60">
+                        {{ courses|length }} formations disponibles
+                    </p>
+
+                    {# CARTES #}
+                    <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                        {% for course in courses %}
+                            <article class="card overflow-hidden border border-base-300 bg-base-200">
+                                <div class="relative">
+                                    <img src="{{ asset('images/' ~ course.image) }}" alt="Illustration : {{ course.category }}" class="h-40 w-full object-cover" loading="lazy">
+                                    <span class="badge badge-primary badge-sm absolute top-3 left-3">
+                                        {{ course.category }}
+                                    </span>
+                                </div>
+
+                                <div class="card-body p-4">
+                                    <p class="text-xs uppercase text-base-content/60">
+                                        Formation // {{ course.level }}
+                                    </p>
+
+                                    <h2 class="card-title text-base">
+                                        {{ course.name }}
+                                    </h2>
+
+                                    <p class="mt-4 text-sm text-base-content/60">
+                                        {{ course.duration }} · {{ course.level }}
+                                    </p>
+
+                                    <div class="mt-3 flex items-center justify-between border-t border-base-300 pt-3">
+                                        <strong class="text-lg">{{ course.price }} €</strong>
+                                        <a href="{{ path('app_post_show', {slug: course.slug}) }}" class="inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline">
+                                            Voir le programme 
+                                            <i data-lucide="arrow-up-right" class="size-4" aria-hidden="true"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </article>
+                        {% else %}
+                            <p class="col-span-full rounded-lg border border-base-300 p-8 text-center text-base-content/70">
+                                Aucune formation ne correspond à ta recherche.
+                            </p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+{% endblock %}

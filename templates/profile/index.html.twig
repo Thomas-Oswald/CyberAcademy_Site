@@ -1,0 +1,76 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon profil - CyberAcademy{% endblock %}
+
+{% block body %}
+    <section class="bg-base-100 px-4 py-10">
+        <div class="mx-auto max-w-4xl">
+
+            {# TITRE #}
+            <p class="text-sm font-bold uppercase text-primary">
+                Espace membre // CyberAcademy
+            </p>
+
+            <h1 class="mt-3 text-3xl font-bold">Mon profil</h1>
+            {% for message in app.flashes('success') %}
+                <div class="alert alert-success mt-4">{{ message }}</div>
+            {% endfor %}
+
+            {# INFORMATIONS PERSONNELLES #}
+            <div class="card mt-6 border border-base-300 bg-base-200">
+                <div class="card-body">
+
+                    <div class="flex flex-wrap items-center gap-4">
+                        <img src="{{ asset(app.user.imageName ? 'images/avatar/' ~ app.user.imageName : 'images/avatar/default.webp') }}" alt="Avatar de profil" class="h-20 w-20 rounded-full object-cover">
+
+                        <div>
+                            <h2 class="text-xl font-bold">
+                                {{ app.user.firstName }} {{ app.user.lastName }}
+                            </h2>
+
+                            <p class="text-sm text-base-content/70">
+                                {{ app.user.email }}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <h3 class="text-lg font-bold">Mes informations</h3>
+
+                    <dl class="grid gap-4 sm:grid-cols-2">
+                        <div>
+                            <dt class="text-sm text-base-content/60">Prénom</dt>
+                            <dd class="font-semibold">{{ app.user.firstName }}</dd>
+                        </div>
+
+                        <div>
+                            <dt class="text-sm text-base-content/60">Nom</dt>
+                            <dd class="font-semibold">{{ app.user.lastName }}</dd>
+                        </div>
+
+                        <div>
+                            <dt class="text-sm text-base-content/60">Adresse e-mail</dt>
+                            <dd class="font-semibold">{{ app.user.email }}</dd>
+                        </div>
+
+                        <div>
+                            <dt class="text-sm text-base-content/60">Membre depuis</dt>
+                            <dd class="font-semibold">
+                                {{ app.user.createdAt|date('d/m/Y') }}
+                            </dd>
+                        </div>
+                    </dl>
+                    <a href="{{ path('app_profile_edit') }}" class="btn btn-primary mt-6 inline-flex items-center gap-2">
+                        <i data-lucide="settings" class="size-4" aria-hidden="true"></i>
+                        Modifier mes informations
+                    </a>
+                    <a href="{{ path('app_profile_password') }}" class="btn btn-outline mt-3 inline-flex items-center gap-2">
+                        <i data-lucide="lock-keyhole" class="size-4" aria-hidden="true"></i>
+                        Modifier mon mot de passe
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

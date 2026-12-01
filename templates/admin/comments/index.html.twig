@@ -1,0 +1,103 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Modération des commentaires - CyberAcademy{% endblock %}
+
+{% block body %}
+    <div class="mb-8">
+        <p class="mb-2 text-xs font-bold uppercase tracking-widest text-primary">Administration // Modération</p>
+        <h1 class="text-3xl font-bold">Modération des commentaires</h1>
+        <p class="mt-2 text-sm text-base-content/60">
+            Consultez et modérez les avis publiés sur les formations.
+        </p>
+    </div>
+
+    <div class="overflow-hidden rounded-xl border border-base-300 bg-base-200">
+        <div class="overflow-x-auto">
+            <table class="table table-zebra w-full">
+                <thead>
+                    <tr>
+                        <th>Auteur</th>
+                        <th>Formation</th>
+                        <th>Note</th>
+                        <th>Commentaire</th>
+                        <th>Statut</th>
+                        <th class="text-right">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for comment in comments %}
+                        <tr>
+                            <td class="whitespace-nowrap">
+                                {% if comment.user %}
+                                    <span class="font-semibold">{{ comment.user.firstName }} {{ comment.user.lastName }}</span>
+                                    <div class="text-xs text-base-content/60">{{ comment.user.email }}</div>
+                                {% else %}
+                                    <span class="text-base-content/60">Auteur indisponible</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {{ comment.course ? comment.course.name : 'Formation indisponible' }}
+                            </td>
+
+                            <td>
+                                <span class="inline-flex items-center gap-1 whitespace-nowrap">
+                                    <i data-lucide="star" class="size-4 text-warning" aria-hidden="true"></i>
+                                    {{ comment.rating }}/5
+                                </span>
+                            </td>
+
+                            <td class="min-w-56 max-w-sm whitespace-normal wrap-break-word">
+                                <p class="line-clamp-3">{{ comment.content }}</p>
+                                <span class="mt-1 block text-xs text-base-content/50">
+                                    {{ comment.createdAt|date('d/m/Y à H:i') }}
+                                </span>
+                            </td>
+
+                            <td>
+                                {% if comment.isDisabled %}
+                                    <span class="badge badge-error badge-outline">Masqué</span>
+                                {% else %}
+                                    <span class="badge badge-success badge-outline">Visible</span>
+                                {% endif %}
+                            </td>
+
+                            <td class="text-right">
+                                <form
+                                    method="post"
+                                    action="{{ path('app_admin_comments_toggle_status', {id: comment.id}) }}"
+                                    onsubmit="return confirm('Confirmer cette action sur le commentaire ?');"
+                                >
+                                    <input type="hidden" name="_token" value="{{ csrf_token('toggle_comment_' ~ comment.id) }}">
+
+                                    <button type="submit" class="btn btn-outline btn-sm whitespace-nowrap {{ comment.isDisabled ? 'btn-success' : 'btn-error' }}">
+                                        {% if comment.isDisabled %}
+                                            <i data-lucide="eye" class="size-4" aria-hidden="true"></i>
+                                            Réactiver
+                                        {% else %}
+                                            <i data-lucide="eye-off" class="size-4" aria-hidden="true"></i>
+                                            Masquer
+                                        {% endif %}
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="6" class="py-10 text-center text-base-content/60">
+                                Aucun commentaire disponible.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    {% if comments.pageCount > 1 %}
+        <div class="mt-8 flex justify-center">
+            {{ knp_pagination_render(comments) }}
+        </div>
+    {% endif %}
+{% endblock %}

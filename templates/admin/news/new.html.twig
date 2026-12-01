@@ -1,0 +1,65 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}
+    {{ mode|default('new') == 'edit' ? 'Modifier une actualité' : 'Nouvelle actualité' }} - CyberAcademy
+{% endblock %}
+
+{% block body %}
+    <div class="mb-8">
+        <a href="{{ path('app_admin_news') }}" class="mb-5 inline-flex items-center gap-2 text-sm text-base-content/60 hover:text-primary">
+            <i data-lucide="arrow-left" class="size-4" aria-hidden="true"></i>
+            Retour aux actualités
+        </a>
+
+        <p class="mb-2 text-xs font-bold uppercase tracking-widest text-primary">
+            Administration // Actualités
+        </p>
+
+        <h1 class="text-3xl font-bold">
+            {{ mode|default('new') == 'edit' ? 'Modifier une actualité' : 'Nouvelle actualité' }}
+        </h1>
+
+        <p class="mt-2 text-sm text-base-content/60">
+            {{ mode|default('new') == 'edit' ? 'Modifiez les informations de cette actualité.' : 'Ajoutez une nouvelle actualité sur CyberAcademy.' }}
+        </p>
+    </div>
+
+    <div class="rounded-xl border border-base-300 bg-base-200 p-6 sm:p-8">
+        {{ form_start(form, {'attr': {'class': 'space-y-6'}}) }}
+            {{ form_errors(form) }}
+
+            {{ form_row(form.name) }}
+
+            {% if form.vars.data.image %}
+                <div class="mb-4">
+                    <p class="mb-2 text-sm font-semibold">Image actuelle</p>
+                    <img src="{{ asset('images/' ~ form.vars.data.image) }}" alt="" class="h-40 max-w-full rounded-lg border border-base-300 object-cover">
+                </div>
+        {% endif %}
+
+        {{ form_row(form.imageFile) }}
+
+        <p class="mt-1 text-xs text-base-content/60">
+            Formats acceptés : JPG, PNG et WebP. Taille maximale : 2 Mo.
+        </p>
+
+        {{ form_row(form.content) }}
+
+        <div class="flex flex-wrap items-center justify-end gap-3 border-t border-base-300 pt-6">
+            <a href="{{ path('app_admin_news') }}" class="btn btn-ghost">
+                Annuler
+            </a>
+
+            <button type="submit" class="btn btn-primary">
+                {% if mode|default('new') == 'edit' %}
+                    <i data-lucide="save" class="size-4" aria-hidden="true"></i>
+                    Enregistrer les modifications
+                {% else %}
+                    <i data-lucide="plus" class="size-4" aria-hidden="true"></i>
+                    Créer l'actualité
+                {% endif %}
+            </button>
+        </div>
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

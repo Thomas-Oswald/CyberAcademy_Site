@@ -1,0 +1,103 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Gestion des formations - CyberAcademy{% endblock %}
+
+{% block body %}
+    <div class="mb-8">
+        <p class="mb-2 text-xs font-bold uppercase tracking-widest text-primary">Administration // Formations</p>
+        <h1 class="text-3xl font-bold">Gestion des formations</h1>
+        <p class="mt-2 text-sm text-base-content/60">Consultez les formations de CyberAcademy et leur état de publication.</p><br>
+        <a href="{{ path('app_admin_courses_new') }}" class="btn btn-primary">
+            <i data-lucide="plus" class="size-4" aria-hidden="true"></i>
+            Nouvelle formation
+        </a>
+    </div>
+
+    <div class="overflow-hidden rounded-xl border border-base-300 bg-base-200">
+        <div class="overflow-x-auto">
+            <table class="table table-zebra w-full">
+                <thead>
+                    <tr>
+                        <th>Formation</th>
+                        <th>Catégorie</th>
+                        <th>Niveau</th>
+                        <th>Prix</th>
+                        <th>Statut</th>
+                        <th>Date d'ajout</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for course in courses %}
+                        <tr>
+                            <td>
+                                <span class="font-semibold">{{ course.name }}</span>
+                            </td>
+
+                            <td>{{ course.category.name }}</td>
+
+                            <td>{{ course.level.name }}</td>
+
+                            <td class="whitespace-nowrap">
+                                {{ course.price|number_format(2, ',', ' ') }} €
+                            </td>
+
+                            <td>
+                                {% if course.isPublished %}
+                                    <span class="badge badge-success badge-outline">Publié</span>
+                                {% else %}
+                                    <span class="badge badge-warning badge-outline">Non publié</span>
+                                {% endif %}
+                            </td>
+
+                            <td class="whitespace-nowrap">
+                                {{ course.createdAt|date('d/m/Y') }}
+                            </td>
+
+                            <td>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <a href="{{ path('app_admin_courses_edit', {id: course.id}) }}" class="btn btn-sm btn-info btn-outline">
+                                        <i data-lucide="pencil" class="size-4" aria-hidden="true"></i>
+                                        Modifier
+                                    </a>
+
+                                    <form action="{{ path('app_admin_courses_toggle', {id: course.id}) }}" method="post">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('toggle-publication-' ~ course.id) }}">
+
+                                        <button type="submit" class="btn btn-sm btn-outline {{ course.isPublished ? 'btn-warning' : 'btn-success' }}">
+                                            <i data-lucide="{{ course.isPublished ? 'eye-off' : 'eye' }}" class="size-4" aria-hidden="true"></i>
+                                            {{ course.isPublished ? 'Masquer' : 'Publier' }}
+                                        </button>
+                                    </form>
+
+                                    <form action="{{ path('app_admin_courses_delete', {id: course.id}) }}" method="post" onsubmit="return confirm('Voulez-vous vraiment supprimer cette formation ? Cette action est irréversible.');">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('delete-course-' ~ course.id) }}">
+
+                                        <button type="submit" class="btn btn-sm btn-error btn-outline">
+                                            <i data-lucide="trash-2" class="size-4" aria-hidden="true"></i>
+                                            Supprimer
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="7" class="py-10 text-center text-base-content/60">
+                                Aucune formation disponible pour le moment.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    {% if courses.pageCount > 1 %}
+        <div class="mt-8 flex justify-center">
+            {{ knp_pagination_render(courses) }}
+        </div>
+    {% endif %}
+{% endblock %}

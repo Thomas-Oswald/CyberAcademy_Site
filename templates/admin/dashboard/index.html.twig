@@ -1,0 +1,60 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Tableau de bord - CyberAcademy{% endblock %}
+
+{% block body %}
+    <div class="mb-8">
+        <p class="mb-2 text-xs font-bold uppercase tracking-widest text-primary">Administration // CyberAcademy</p>
+        <h1 class="text-3xl font-bold">Tableau de bord</h1>
+        <p class="mt-2 text-sm text-base-content/60">
+            Bienvenue dans votre espace d'administration.
+        </p>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <section class="rounded-xl border border-base-300 bg-base-200 p-6">
+            <div class="mb-5 flex size-12 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <i data-lucide="book-open" class="size-6" aria-hidden="true"></i>
+            </div>
+
+            <h2 class="text-xl font-bold">Formations</h2>
+            <p class="mt-2 text-sm leading-relaxed text-base-content/60">
+                Gérez les formations, leurs informations et leur publication.
+            </p>
+            <a href="{{ path('app_admin_courses') }}" class="mt-4 inline-flex items-center gap-2 text-xs font-bold uppercase text-primary hover:underline">
+                Gérer les formations
+                <i data-lucide="arrow-up-right" class="size-4" aria-hidden="true"></i>
+            </a>
+        </section>
+
+        <section class="rounded-xl border border-base-300 bg-base-200 p-6">
+            <div class="mb-5 flex size-12 items-center justify-center rounded-lg bg-secondary/10 text-secondary">
+                <i data-lucide="users" class="size-6" aria-hidden="true"></i>
+            </div>
+
+            <h2 class="text-xl font-bold">Utilisateurs</h2>
+            <p class="mt-2 text-sm leading-relaxed text-base-content/60">
+                Consultez les comptes et gérez les rôles et les accès.
+            </p>
+            <a href="{{ path('app_admin_users') }}" class="mt-4 inline-flex items-center gap-2 text-xs font-bold uppercase text-secondary hover:underline">
+                Gérer les utilisateurs
+                <i data-lucide="arrow-up-right" class="size-4" aria-hidden="true"></i>
+            </a>
+        </section>
+
+        <section class="rounded-xl border border-base-300 bg-base-200 p-6">
+            <div class="mb-5 flex size-12 items-center justify-center rounded-lg bg-accent/10 text-accent">
+                <i data-lucide="newspaper" class="size-6" aria-hidden="true"></i>
+            </div>
+
+            <h2 class="text-xl font-bold">Actualités</h2>
+            <p class="mt-2 text-sm leading-relaxed text-base-content/60">
+                Publiez les annonces et les dernières nouvelles de l'académie.
+            </p>
+            <a href="{{ path('app_admin_news') }}" class="mt-4 inline-flex items-center gap-2 text-xs font-bold uppercase text-accent hover:underline">
+                Gérer les actualités
+                <i data-lucide="arrow-up-right" class="size-4" aria-hidden="true"></i>
+            </a>
+        </section>
+    </div>
+{% endblock %}

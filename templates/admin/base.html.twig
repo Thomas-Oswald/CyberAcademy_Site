@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="night">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Administration - CyberAcademy{% endblock %}</title>
+
+    {% block stylesheets %}{% endblock %}
+
+    {% block javascripts %}
+        {{ importmap('app') }}
+    {% endblock %}
+</head>
+<body class="min-h-screen bg-base-100 text-base-content">
+
+    <div class="drawer lg:drawer-open">
+        <input id="admin-drawer" type="checkbox" class="drawer-toggle">
+
+        <div class="drawer-content flex min-h-screen flex-col">
+
+            {% include 'admin/partials/navbar.html.twig' %}
+
+            <main class="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6">
+                {% for type, messages in app.flashes %}
+                    {% for message in messages %}
+                        <div role="status" class="alert mb-5 {{ type == 'success' ? 'alert-success' : 'alert-info' }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endfor %}
+
+                {% block body %}{% endblock %}
+            </main>
+
+        </div>
+
+        <div class="drawer-side z-50">
+            <label for="admin-drawer" aria-label="Fermer le menu" class="drawer-overlay"></label>
+            {% include 'admin/partials/sidebar.html.twig' %}
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/lucide@1.31.0/dist/umd/lucide.min.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

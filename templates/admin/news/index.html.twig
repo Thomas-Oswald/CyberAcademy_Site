@@ -1,0 +1,104 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Gestion des actualités - CyberAcademy{% endblock %}
+
+{% block body %}
+    <div class="mb-8">
+        <p class="mb-2 text-xs font-bold uppercase tracking-widest text-primary">
+            Administration // Actualités
+        </p>
+
+        <h1 class="text-3xl font-bold">Gestion des actualités</h1>
+
+        <p class="mt-2 text-sm text-base-content/60">
+            Consultez les actualités publiées sur CyberAcademy.
+        </p><br>
+
+        <a href="{{ path('app_admin_news_new') }}" class="btn btn-primary">
+            <i data-lucide="plus" class="size-4" aria-hidden="true"></i>
+            Nouvelle actualité
+        </a>
+    </div>
+
+    <div class="overflow-hidden rounded-xl border border-base-300 bg-base-200">
+        <div class="overflow-x-auto">
+            <table class="table table-zebra w-full">
+                <thead>
+                    <tr>
+                        <th>Actualité</th>
+                        <th>Contenu</th>
+                        <th>Date de création</th>
+                        <th class="text-right">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for article in news %}
+                        <tr>
+                            <td>
+                                <div class="flex min-w-52 items-center gap-3">
+                                    {% if article.image %}
+                                        <img
+                                            src="{{ asset('images/' ~ article.image) }}"
+                                            alt=""
+                                            class="size-14 rounded-lg object-cover"
+                                        >
+                                    {% else %}
+                                        <div class="flex size-14 shrink-0 items-center justify-center rounded-lg bg-base-300">
+                                            <i data-lucide="image-off" class="size-5 text-base-content/40" aria-hidden="true"></i>
+                                        </div>
+                                    {% endif %}
+
+                                    <div>
+                                        <p class="font-semibold">{{ article.name }}</p>
+                                        <p class="mt-1 text-xs text-base-content/50">{{ article.slug }}</p>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td class="min-w-56 max-w-md whitespace-normal">
+                                <p class="line-clamp-3 text-sm text-base-content/70">
+                                    {{ article.content|striptags|slice(0, 140) }}{% if article.content|striptags|length > 140 %}…{% endif %}
+                                </p>
+                            </td>
+
+                            <td class="whitespace-nowrap text-sm">
+                                {{ article.createdAt|date('d/m/Y à H:i') }}
+                            </td>
+
+                            <td>
+                                <div class="flex justify-end gap-2">
+                                    <a href="{{ path('app_admin_news_edit', {id: article.id}) }}" class="btn btn-primary btn-outline btn-sm">
+                                        <i data-lucide="pencil" class="size-4" aria-hidden="true"></i>
+                                        Modifier
+                                    </a>
+
+                                    <form method="post" action="{{ path('app_admin_news_delete', {id: article.id}) }}" onsubmit="return confirm('Voulez-vous vraiment supprimer cette actualité ?');">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('delete_news_' ~ article.id) }}">
+                                        <button type="submit" class="btn btn-error btn-outline btn-sm">
+                                            <i data-lucide="trash-2" class="size-4" aria-hidden="true"></i>
+                                            Supprimer
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="4" class="py-10 text-center text-base-content/60">
+                                <i data-lucide="newspaper" class="mx-auto mb-3 size-8 opacity-40" aria-hidden="true"></i>
+                                Aucune actualité disponible.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    {% if news.pageCount > 1 %}
+        <div class="mt-8 flex justify-center">
+            {{ knp_pagination_render(news) }}
+        </div>
+    {% endif %}
+{% endblock %}

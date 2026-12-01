@@ -1,0 +1,127 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Actualités - CyberAcademy{% endblock %}
+
+{% block body %}
+
+    {# EN-TÊTE #}
+    <section class="bg-base-200">
+        <div class="grid lg:grid-cols-2">
+            <div class="p-8 lg:p-16">
+                <p class="text-sm font-bold uppercase text-primary">
+                    Bulletins // Réseau de l'académie
+                </p>
+                <h1 class="mt-4 text-4xl font-black">
+                    Dernières <span class="text-secondary">actualités</span>
+                </h1>
+                <p class="mt-4 max-w-xl text-base-content/70">
+                    Nouveaux programmes, événements et mises à jour.
+                    Reste branché sur les dernières transmissions.
+                </p>
+            </div>
+            <img src="{{ asset('images/banniere-actualites.webp') }}" alt="" class="h-64 w-full object-cover lg:h-full">
+        </div>
+    </section>
+
+    {# LISTE DES ACTUALITÉS #}
+    <section class="bg-base-100 py-10">
+        <div class="mx-auto max-w-5xl px-4">
+
+            <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+                <div>
+                    <p class="text-sm font-bold uppercase text-primary">
+                        Transmissions en direct
+                    </p>
+                    <h2 class="mt-2 text-2xl font-bold">
+                        Le journal du réseau
+                    </h2>
+                </div>
+
+                <span class="badge badge-primary">
+                    {{ news.totalItemCount }} transmissions
+                </span>
+            </div>
+
+            {# ACCORDÉONS DAISYUI #}
+            <div class="space-y-4">
+                {% for article in news %}
+                    <details class="collapse collapse-arrow border border-base-300 bg-base-200" name="news-accordion" {{ loop.first ? 'open' : '' }}>
+                        <summary class="collapse-title flex flex-wrap items-center justify-between gap-3 pr-12 font-semibold">
+                            <span>{{ article.name }}</span>
+                            <span class="text-xs text-base-content/60">
+                                {{ article.createdAt|date('d/m/Y') }}
+                            </span>
+                        </summary>
+
+                        <div class="collapse-content">
+                            <div class="grid gap-6 pt-3 sm:grid-cols-2">
+
+                                {% if article.image %}
+                                    <img src="{{ asset('images/' ~ article.image) }}" alt="{{ article.name }}" class="h-48 w-full rounded-lg object-cover" loading="lazy">
+                                {% endif %}
+
+                                <div>
+                                    <p class="text-xs font-bold uppercase text-primary">
+                                        Bulletin officiel
+                                    </p>
+
+                                    <p class="my-4 text-sm leading-7 text-base-content/70">
+                                        {{ article.content }}
+                                    </p>
+
+                                    <button type="button" class="btn btn-outline btn-primary" onclick="document.getElementById('news-{{ loop.index }}').showModal()">
+                                        Agrandir l'actualité 
+                                        <i data-lucide="arrow-up-right" class="size-4" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+                {% else %}
+                    <p class="rounded-lg border border-base-300 p-6 text-center">
+                        Aucune actualité disponible.
+                    </p>
+                {% endfor %}
+            </div>
+            {% if news.pageCount > 1 %}
+                <div class="mt-8 flex justify-center">
+                    {{ knp_pagination_render(news) }}
+                </div>
+            {% endif %}
+        </div>
+    </section>
+
+    {# MODALES DAISYUI #}
+    {% for article in news %}
+        <dialog id="news-{{ loop.index }}" class="modal">
+            <div class="modal-box max-w-2xl bg-base-200">
+                <h2 class="mb-4 text-xl font-bold">
+                    {{ article.name }}
+                </h2>
+
+                {% if article.image %}
+                    <img src="{{ asset('images/' ~ article.image) }}" alt="{{ article.name }}" class="w-full rounded-lg">
+                {% endif %}
+
+                <p class="mt-4 text-xs text-primary">
+                    {{ article.createdAt|date('d/m/Y') }}
+                </p>
+
+                <p class="mt-3 leading-7 text-base-content/70">
+                    {{ article.content }}
+                </p>
+
+                <div class="modal-action">
+                    <form method="dialog">
+                        <button class="btn btn-outline">Fermer</button>
+                    </form>
+                </div>
+            </div>
+
+            <form method="dialog" class="modal-backdrop">
+                <button aria-label="Fermer l'actualité">Fermer</button>
+            </form>
+        </dialog>
+    {% endfor %}
+
+{% endblock %}

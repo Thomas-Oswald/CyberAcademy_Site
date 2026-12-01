@@ -1,0 +1,62 @@
+<aside class="flex min-h-full w-72 flex-col border-r border-base-300 bg-base-200">
+    <div class="border-b border-base-300 px-6 py-6">
+        <div class="flex items-center gap-3">
+            <div class="flex size-11 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 text-primary">
+                <i data-lucide="shield-check" class="size-6" aria-hidden="true"></i>
+            </div>
+
+            <div>
+                <p class="font-bold">CyberAcademy</p>
+                <p class="text-xs uppercase tracking-wider text-base-content/50">Administration</p>
+            </div>
+        </div>
+    </div>
+
+    <nav aria-label="Navigation d'administration" class="flex-1 px-3 py-6">
+        <p class="mb-3 px-3 text-xs font-bold uppercase tracking-widest text-base-content/40">Navigation</p>
+
+        <ul class="menu w-full gap-1 p-0">
+            <li>
+                <a href="{{ path('app_admin_dashboard') }}" class="flex items-center gap-3 {{ app.request.attributes.get('_route') == 'app_admin_dashboard' ? 'bg-primary/10 font-semibold text-primary' : '' }}">
+                    <i data-lucide="layout-dashboard" class="size-5" aria-hidden="true"></i>
+                    Tableau de bord
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ path('app_admin_courses') }}" class="flex items-center gap-3 {{ app.request.attributes.get('_route') == 'app_admin_courses' ? 'bg-primary/10 font-semibold text-primary' : '' }}">
+                    <i data-lucide="book-open" class="size-5" aria-hidden="true"></i>
+                    Formations
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ path('app_admin_users') }}" class="flex items-center gap-3 {{ app.request.attributes.get('_route') == 'app_admin_users' ? 'bg-primary/10 font-semibold text-primary' : '' }}">
+                    <i data-lucide="users" class="size-5" aria-hidden="true"></i>
+                    Utilisateurs
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ path('app_admin_news') }}" class="flex items-center gap-3 {{ app.request.attributes.get('_route') starts with 'app_admin_news' ? 'bg-primary/10 font-semibold text-primary' : '' }}">
+                    <i data-lucide="newspaper" class="size-5" aria-hidden="true"></i>
+                    Actualités
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ path('app_admin_comments') }}" class="flex items-center gap-3 {{ app.request.attributes.get('_route') starts with 'app_admin_comments' ? 'bg-primary/10 font-semibold text-primary' : '' }}">
+                    <i data-lucide="message-square-warning" class="size-5" aria-hidden="true"></i>
+                    Modération
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="border-t border-base-300 p-4">
+        <a href="{{ path('app_home') }}" class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-base-content/70 hover:bg-base-300 hover:text-primary">
+            <i data-lucide="arrow-left" class="size-4" aria-hidden="true"></i>
+            Retour au site
+        </a>
+    </div>
+</aside>

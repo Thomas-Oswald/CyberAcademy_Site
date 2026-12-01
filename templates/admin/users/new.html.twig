@@ -1,0 +1,51 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Nouvel utilisateur - CyberAcademy{% endblock %}
+
+{% block body %}
+    <div class="mb-8">
+        <a href="{{ path('app_admin_users') }}" class="mb-5 inline-flex items-center gap-2 text-sm text-base-content/60 hover:text-primary">
+            <i data-lucide="arrow-left" class="size-4" aria-hidden="true"></i>
+            Retour aux utilisateurs
+        </a>
+
+        <p class="mb-2 text-xs font-bold uppercase tracking-widest text-primary">Administration // Utilisateurs</p>
+        <h1 class="text-3xl font-bold">Nouvel utilisateur</h1>
+        <p class="mt-2 text-sm text-base-content/60">Créez un compte membre sur CyberAcademy.</p>
+    </div>
+
+    <div class="rounded-xl border border-base-300 bg-base-200 p-6 sm:p-8">
+        {{ form_start(form, {'attr': {'class': 'space-y-6'}}) }}
+            {{ form_errors(form) }}
+
+            <div class="grid gap-6 md:grid-cols-2">
+                {{ form_row(form.firstName) }}
+                {{ form_row(form.lastName) }}
+            </div>
+
+            <div>
+                {{ form_row(form.email) }}
+            </div>
+
+            <div class="grid gap-6 md:grid-cols-2">
+                {{ form_row(form.plainPassword.first) }}
+                {{ form_row(form.plainPassword.second) }}
+            </div>
+
+            {{ form_errors(form.plainPassword) }}
+
+            <p class="text-xs text-base-content/60">
+                Le compte sera créé avec le rôle Membre.
+            </p>
+
+            <div class="flex flex-wrap items-center justify-end gap-3 border-t border-base-300 pt-6">
+                <a href="{{ path('app_admin_users') }}" class="btn btn-ghost">Annuler</a>
+
+                <button type="submit" class="btn btn-primary">
+                    <i data-lucide="user-plus" class="size-4" aria-hidden="true"></i>
+                    Créer l'utilisateur
+                </button>
+            </div>
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

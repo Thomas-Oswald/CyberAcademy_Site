@@ -1,0 +1,146 @@
+<header class="sticky top-0 z-50 border-b border-[#242a43] bg-[#090d1d]">
+    {# BARRE SUPÉRIEURE #}
+    <div class="border-b border-[#242a43] bg-[#080b16]">
+        <div class="mx-auto flex h-7 max-w-300 items-center justify-between px-4 text-[10px] font-bold uppercase tracking-widest">
+            <div class="flex items-center gap-3">
+                <span class="flex items-center gap-2 text-emerald-400">
+                    <span class="size-1.5 rounded-full bg-emerald-400"></span>
+                    Réseau opérationnel
+                </span>
+                <span class="text-slate-600">/</span>
+                <span class="hidden text-slate-500 sm:inline">Terminal d'apprentissage</span>
+            </div>
+            <span class="hidden text-slate-500 md:inline">
+                Bienvenue dans l'académie // {{ 'now'|date('Y') }}
+            </span>
+        </div>
+    </div>
+
+    <div class="navbar mx-auto min-h-17 max-w-300 justify-between gap-4 px-4">
+        <div class="navbar-start w-auto min-w-0 flex-1 xl:flex-none">
+            <a href="{{ path('app_home') }}" class="flex items-center gap-2 sm:gap-3">
+                <svg viewBox="0 0 48 48" class="size-9 shrink-0 sm:size-11" fill="none" aria-hidden="true">
+                    <path d="M24 3 43 13.5v21L24 45 5 34.5v-21Z" stroke="#21d6ed" stroke-width="2"/>
+                    <path d="m17 20 9 6-5 1 10 4" stroke="#f344b4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div class="min-w-0 leading-tight">
+                    <p class="whitespace-nowrap text-[10px] font-black uppercase tracking-wider text-white sm:text-base">
+                        Académie <span class="text-[#f344b4]">Cyberpunk</span>
+                    </p>
+                    <p class="mt-1 hidden text-[9px] font-bold uppercase tracking-[0.25em] text-[#21d6ed] sm:block">
+                        Le futur s'apprend
+                    </p>
+                </div>
+            </a>
+        </div>
+
+        <nav class="navbar-center hidden xl:flex" aria-label="Navigation principale">
+            <ul class="flex items-center gap-8 text-sm font-semibold">
+                <li><a href="{{ path('app_home') }}" class="text-slate-400 hover:text-white">Accueil</a></li>
+                <li><a href="{{ path('app_post') }}" class="text-slate-400 hover:text-white">Formations</a></li>
+                <li><a href="{{ path('app_news') }}" class="text-slate-400 hover:text-white">Actualités</a></li>
+                <li><a href="{{ path('app_contact') }}" class="text-slate-400 hover:text-white">Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="navbar-end w-auto shrink-0 gap-2 xl:flex-none">
+            {% if app.user %}
+                <details class="dropdown dropdown-end hidden min-[720px]:block">
+                    <summary class="flex h-10 cursor-pointer items-center rounded-md border border-[#39415f] px-4 text-xs font-bold text-white">
+                        <img src="{{ asset(app.user.imageName ? 'images/avatar/' ~ app.user.imageName : 'images/avatar/default.webp') }}" alt="" class="mr-2 h-7 w-7 rounded-full object-cover">
+                        Mon compte
+                    </summary>
+                    <ul class="menu dropdown-content z-50 mt-2 w-52 rounded-lg border border-base-300 bg-base-200 p-2 shadow-lg">
+                        <li>
+                            <a href="{{ path('app_profile') }}">
+                                <i data-lucide="user-round" class="size-4" aria-hidden="true"></i>
+                                Mon profil
+                            </a>
+                        </li>
+                        {% if is_granted('ROLE_ADMIN') %}
+                            <li>
+                                <a href="{{ path('app_admin_dashboard') }}" data-turbo="false">
+                                    <i data-lucide="shield-check" class="size-4" aria-hidden="true"></i>
+                                    Administration
+                                </a>
+                            </li>
+                        {% endif %}
+                        <li>
+                            <a href="{{ path('app_logout') }}" class="flex items-center gap-2">
+                                <i data-lucide="log-out" class="size-4" aria-hidden="true"></i>
+                                Déconnexion
+                            </a>
+                        </li>
+                    </ul>
+                </details>
+            {% else %}
+                <a href="{{ path('app_login') }}" class="hidden h-10 items-center rounded-md border border-[#39415f] px-5 text-xs font-bold text-white min-[720px]:inline-flex">
+                    Connexion
+                </a>
+                <a href="{{ path('app_register') }}" class="hidden h-10 items-center gap-1 rounded-md bg-linear-to-r from-[#f344b4] to-[#b441eb] px-5 text-xs font-bold text-white min-[720px]:inline-flex">
+                    Rejoindre l'académie
+                    <i data-lucide="arrow-up-right" class="size-4" aria-hidden="true"></i>
+                </a>
+            {% endif %}
+
+            <details class="group xl:hidden">
+                <summary class="btn btn-outline btn-square list-none border-[#39415f] text-white [&::-webkit-details-marker]:hidden" aria-label="Afficher le menu">
+                    <svg class="size-6 group-open:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <svg class="hidden size-6 group-open:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/>
+                    </svg>
+                </summary>
+
+                <nav class="absolute inset-x-0 top-full z-50 border-b border-[#273149] bg-[#101629] shadow-xl" aria-label="Navigation mobile">
+                    <ul class="menu mx-auto w-full max-w-300 gap-2 px-5 py-5 text-sm font-semibold">
+                        <li>
+                            <a href="{{ path('app_home') }}" class="py-3 text-slate-400">
+                                Accueil
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ path('app_post') }}" class="py-3 text-slate-400">
+                                Formations
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ path('app_news') }}" class="py-3 text-slate-400">
+                                Actualités
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ path('app_news') }}" class="py-3 text-slate-400">
+                                Contact
+                            </a>
+                        </li>
+                        {% if app.user %}
+                            <li class="border-t border-[#273149] pt-3 min-[720px]:hidden">
+                                <a href="{{ path('app_profile') }}" class="py-3 text-white">
+                                    Mon profil
+                                </a>
+                            </li>
+                            <li class="min-[720px]:hidden">
+                                <a href="{{ path('app_logout') }}" class="py-3 text-[#f344b4]">
+                                    Déconnexion
+                                </a>
+                            </li>
+                        {% else %}
+                            <li class="border-t border-[#273149] pt-3 min-[720px]:hidden">
+                                <a href="{{ path('app_login') }}" class="py-3 text-white">
+                                    Connexion
+                                </a>
+                            </li>
+                            <li class="min-[720px]:hidden">
+                                <a href="{{ path('app_register') }}" class="py-3 text-[#f344b4]">
+                                    Rejoindre l'académie
+                                </a>
+                            </li>
+                        {% endif %}
+                    </ul>
+                </nav>
+            </details>
+        </div>
+    </div>
+</header>

@@ -1,0 +1,85 @@
+
+<footer class="border-t border-[#273149] bg-[#080d19]">
+    <div class="mx-auto max-w-7xl px-5 pt-16 pb-8 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-x-12 gap-y-12 sm:grid-cols-2 xl:grid-cols-[1.4fr_0.85fr_1fr_1.1fr]">
+            <div>
+                <a href="{{ path('app_home') }}" class="flex items-center gap-3">
+                    <svg viewBox="0 0 48 48" class="size-11 shrink-0 drop-shadow-[0_0_8px_#21d6ed55]" fill="none" aria-hidden="true">
+                        <path d="M24 3 43 13.5v21L24 45 5 34.5v-21Z" stroke="#21d6ed" stroke-width="2"/>
+                        <path d="m17 20 9 6-5 1 10 4" stroke="#f344b4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <div>
+                        <p class="text-sm font-black uppercase tracking-wider text-white">
+                            Académie <span class="text-[#f344b4]">Cyberpunk</span>
+                        </p>
+
+                        <p class="text-[9px] font-bold uppercase tracking-[0.25em] text-[#21d6ed]">
+                            Le futur s'apprend
+                        </p>
+                    </div>
+                </a>
+                <p class="mt-7 max-w-xs text-sm leading-7 text-slate-400">
+                    Développe les compétences qui façonneront demain.
+                    Formations, simulations et savoirs pour explorer
+                    les frontières du futur.
+                </p>
+            </div>
+            <nav aria-label="Navigation du pied de page">
+                <h2 class="mb-5 text-xs font-bold uppercase tracking-widest text-slate-200">
+                    Navigation
+                </h2>
+                <ul class="space-y-3 text-sm text-slate-400">
+                    <li>
+                        <a href="{{ path('app_home') }}" class="hover:text-[#21d6ed]">
+                            Accueil
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ path('app_post') }}" class="hover:text-[#21d6ed]">
+                            Formations
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ path('app_news') }}" class="hover:text-[#21d6ed]">
+                            Actualités
+                        </a></li>
+                    <li>
+                        <a href="{{ path('app_contact') }}" class="hover:text-[#21d6ed]">
+                            Contact
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <div>
+                <h2 class="mb-5 text-xs font-bold uppercase tracking-widest text-slate-200">
+                    Académie
+                </h2>
+                <ul class="space-y-3 text-sm text-slate-400">
+                    <li>Nos spécialités</li>
+                    <li>Espace membre</li>
+                    <li>Contacter un admin</li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="mb-5 text-xs font-bold uppercase tracking-widest text-slate-200">
+                    Transmission sécurisée
+                </h2>
+                <div class="flex items-center gap-2 text-xs text-emerald-400">
+                    <span class="size-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+                    <span>SERVEUR EN LIGNE</span>
+                </div>
+                <p class="mt-4 text-sm leading-6 text-slate-400">
+                    Contact via le terminal d'assistance.
+                </p>
+            </div>
+        </div>
+        <div class="mt-14 flex flex-col gap-3 border-t border-[#273149] pt-5 text-[10px] uppercase tracking-wider text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+            <p>
+                © {{ 'now'|date('Y') }} Académie Cyberpunk
+            </p>
+            <p>
+                Error system // Neon_Protocol v1.0
+            </p>
+        </div>
+    </div>
+</footer>

@@ -1,0 +1,104 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Contact - CyberAcademy{% endblock %}
+
+{% block body %}
+
+    {# EN-TÊTE #}
+    <section class="border-b border-base-300 bg-base-200">
+        <div class="mx-auto max-w-7xl px-4 py-12">
+            <p class="text-sm font-bold uppercase text-primary">
+                Canal crypté // Contact
+            </p>
+
+            <h1 class="mt-4 text-4xl font-black">
+                Ouvre une <span class="text-primary">connexion</span>
+            </h1>
+
+            <p class="mt-4 max-w-xl text-base-content/70">
+                Une question sur les cursus ou ton compte ?
+                Adresse ta demande à l'un des administrateurs de l'académie.
+            </p>
+        </div>
+    </section>
+
+    {# CONTENU #}
+    <section class="bg-base-100 py-8">
+        <div class="mx-auto grid max-w-7xl gap-6 px-4 lg:grid-cols-3">
+
+            {# FORMULAIRE #}
+            <div class="rounded-lg border border-base-300 bg-base-200 p-6 lg:col-span-2">
+                <h2 class="text-2xl font-bold">
+                    Envoyer une transmission
+                </h2>
+
+                <p class="mt-2 mb-6 text-sm text-base-content/60">
+                    Tous les champs marqués d'un astérisque sont requis.
+                </p>
+
+                {# FORMULAIRE DE CONTACT #}
+                {{ form_start(form, {'attr': {'class': 'space-y-5'}}) }}
+                    {{ form_errors(form) }}
+
+                    <div class="grid gap-4 sm:grid-cols-2">
+                        <div>
+                            {{ form_row(form.name) }}
+                        </div>
+
+                        <div>
+                            {{ form_row(form.email) }}
+                        </div>
+                    </div>
+
+                    <div>
+                        {{ form_row(form.recipient) }}
+                    </div>
+
+                    <div>
+                        {{ form_row(form.subject) }}
+                    </div>
+
+                    <div>
+                        {{ form_row(form.message) }}
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i data-lucide="send" class="size-4" aria-hidden="true"></i>
+                        Envoyer le message
+                    </button>
+                {{ form_end(form) }}
+            </div>
+
+            {# ASSISTANCE #}
+            <aside class="h-fit rounded-lg border border-base-300 bg-base-200 p-6">
+                <p class="text-sm font-bold uppercase text-primary">
+                    Assistance
+                </p>
+
+                <h2 class="mt-4 text-2xl font-bold">
+                    Un opérateur à l'écoute.
+                </h2>
+
+                <p class="mt-4 text-sm leading-7 text-base-content/70">
+                    Choisis l'administrateur approprié. Chaque demande sera
+                    traitée par email une fois le système connecté.
+                </p>
+
+                <div class="mt-6 space-y-3">
+                    <div class="rounded-lg border border-primary/30 bg-primary/10 p-3 text-sm text-primary">
+                        ◇ Transmission via Mailpit
+                    </div>
+
+                    <div class="rounded-lg border border-primary/30 bg-primary/10 p-3 text-sm text-primary">
+                        ◇ Validation sécurisée par Symfony
+                    </div>
+                </div>
+
+                <p class="mt-6 text-sm text-base-content/60">
+                    Les messages sont transmis au serveur SMTP local Mailpit pour les tests.
+                </p>
+            </aside>
+        </div>
+    </section>
+
+{% endblock %}

@@ -1,0 +1,135 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Gestion des utilisateurs - CyberAcademy{% endblock %}
+
+{% block body %}
+    <div class="mb-8">
+        <p class="mb-2 text-xs font-bold uppercase tracking-widest text-primary">Administration // Utilisateurs</p>
+        <h1 class="text-3xl font-bold">Gestion des utilisateurs</h1>
+        <p class="mt-2 text-sm text-base-content/60">Consultez les membres inscrits sur CyberAcademy.</p><br>
+        <a href="{{ path('app_admin_users_new') }}" class="btn btn-primary">
+            <i data-lucide="user-plus" class="size-4" aria-hidden="true"></i>
+            Nouvel utilisateur
+        </a>
+    </div>
+
+    <div class="overflow-hidden rounded-xl border border-base-300 bg-base-200">
+        <div class="overflow-x-auto">
+            <table class="table table-zebra w-full">
+                <thead>
+                    <tr>
+                        <th>Utilisateur</th>
+                        <th>Email</th>
+                        <th>Rôle</th>
+                        <th>Statut</th>
+                        <th>Inscription</th>
+                        <th class="text-right">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for user in users %}
+                        <tr>
+                            <td>
+                                <div class="flex items-center gap-3">
+                                    <img src="{{ asset(user.imageName ? 'images/avatar/' ~ user.imageName : 'images/avatar/default.webp') }}" alt="" class="size-10 rounded-full object-cover">
+
+                                    <span class="font-semibold">
+                                        {{ user.firstName }} {{ user.lastName }}
+                                    </span>
+                                </div>
+                            </td>
+
+                            <td>{{ user.email }}</td>
+
+                            <td>
+                                {% if 'ROLE_SUPER_ADMIN' in user.roles %}
+                                    <span class="badge badge-secondary badge-outline">Super administrateur</span>
+                                {% elseif 'ROLE_ADMIN' in user.roles %}
+                                    <span class="badge badge-primary badge-outline">Administrateur</span>
+                                {% else %}
+                                    <span class="badge badge-ghost">Membre</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if user.isDisabled %}
+                                    <span class="badge badge-error badge-outline">Désactivé</span>
+                                {% else %}
+                                    <span class="badge badge-success badge-outline">Actif</span>
+                                {% endif %}
+                            </td>
+
+                            <td class="whitespace-nowrap">
+                                {{ user.createdAt|date('d/m/Y') }}
+                            </td>
+
+                            
+                            <td>
+                                <div class="flex flex-wrap justify-end gap-2">
+
+                                    {# Promotion réservée au Super Admin #}
+                                    
+                                    {# Promotion et rétrogradation réservées au Super Admin #}
+                                    {% if is_granted('ROLE_SUPER_ADMIN') %}
+                                        {% if 'ROLE_SUPER_ADMIN' in user.roles %}
+                                            <span class="text-xs text-base-content/50">Compte protégé</span>
+
+                                        {% elseif 'ROLE_ADMIN' in user.roles %}
+                                            <form method="post" action="{{ path('app_admin_users_demote', {id: user.id}) }}" onsubmit="return confirm('Rétrograder cet administrateur en simple membre ?');">
+
+                                                <input type="hidden" name="_token" value="{{ csrf_token('demote_user_' ~ user.id) }}">
+
+                                                <button type="submit" class="btn btn-warning btn-outline btn-sm">
+                                                    <i data-lucide="shield-minus" class="size-4" aria-hidden="true"></i>
+                                                    Rétrograder
+                                                </button>
+                                            </form>
+
+                                        {% else %}
+                                            <form method="post" action="{{ path('app_admin_users_promote', {id: user.id}) }}" onsubmit="return confirm('Promouvoir cet utilisateur en administrateur ?');">
+                                                <input type="hidden" name="_token" value="{{ csrf_token('promote_user_' ~ user.id) }}">
+                                                <button type="submit" class="btn btn-primary btn-outline btn-sm">
+                                                    <i data-lucide="shield-check" class="size-4" aria-hidden="true"></i>
+                                                    Promouvoir
+                                                </button>
+                                            </form>
+                                        {% endif %}
+                                    {% endif %}
+
+                                    {# Activation / désactivation selon les permissions #}
+                                    {% if app.user.id != user.id and 'ROLE_SUPER_ADMIN' not in user.roles and ('ROLE_ADMIN' not in user.roles or is_granted('ROLE_SUPER_ADMIN')) %}
+                                        <form method="post" action="{{ path('app_admin_users_toggle_status', {id: user.id}) }}" onsubmit="return confirm('{{ user.isDisabled ? 'Réactiver' : 'Désactiver' }} ce compte utilisateur ?');">
+                                            <input type="hidden" name="_token" value="{{ csrf_token('toggle_user_' ~ user.id) }}">
+                                            <button type="submit" class="btn btn-outline btn-sm {{ user.isDisabled ? 'btn-success' : 'btn-error' }}">
+                                                {% if user.isDisabled %}
+                                                    <i data-lucide="user-check" class="size-4" aria-hidden="true"></i>
+                                                    Activer
+                                                {% else %}
+                                                    <i data-lucide="user-x" class="size-4" aria-hidden="true"></i>
+                                                    Désactiver
+                                                {% endif %}
+                                            </button>
+                                        </form>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="6">
+                                Aucun utilisateur disponible.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    {% if users.pageCount > 1 %}
+        <div class="mt-8 flex justify-center">
+            {{ knp_pagination_render(users) }}
+        </div>
+    {% endif %}
+{% endblock %}

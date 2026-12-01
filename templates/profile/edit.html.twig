@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier mon profil - CyberAcademy{% endblock %}
+
+{% block body %}
+<section class="bg-base-100 px-4 py-10">
+    <div class="mx-auto max-w-xl">
+        <h1 class="mb-6 text-3xl font-bold">Modifier mon profil</h1>
+
+        <div class="card border border-base-300 bg-base-200">
+            <div class="card-body">
+                {{ form_start(profileForm) }}
+                    {{ form_errors(profileForm) }}
+
+                    <div class="mb-4">
+                        {{ form_label(profileForm.firstName) }}
+                        {{ form_widget(profileForm.firstName, {'attr': {'class': 'input mt-2 w-full'}}) }}
+                        {{ form_errors(profileForm.firstName) }}
+                    </div>
+
+                    <div class="mb-4">
+                        {{ form_label(profileForm.lastName) }}
+                        {{ form_widget(profileForm.lastName, {'attr': {'class': 'input mt-2 w-full'}}) }}
+                        {{ form_errors(profileForm.lastName) }}
+                    </div>
+
+                    <div class="flex gap-3">
+                        <button type="submit" class="btn btn-primary">
+                            <i data-lucide="save" class="size-4" aria-hidden="true"></i>
+                            Enregistrer les modifications
+                        </button>
+                        <a href="{{ path('app_profile') }}" class="btn btn-outline">
+                            <i data-lucide="arrow-left" class="size-4" aria-hidden="true"></i>
+                            Retour au profil
+                        </a>
+                    </div>
+                {{ form_end(profileForm) }}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

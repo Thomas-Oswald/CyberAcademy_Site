@@ -1,3 +1,45 @@
-body {
-    background-color: skyblue;
+
+@import "tailwindcss";
+
+@source "../../templates";
+
+/* Activation de DaisyUI */
+@plugin "daisyui" {
+    themes: dark --default;
+}
+
+/* Personnalisation CyberAcademy */
+:root[data-theme="dark"] {
+    /* Fonds */
+    --color-base-100: #0b0f1e;
+    --color-base-200: #11182b;
+    --color-base-300: #2a3151;
+    --color-base-content: #f4f6ff;
+
+    /* Couleurs principales */
+    --color-primary: #3ceeff;
+    --color-primary-content: #06111b;
+
+    --color-secondary: #ff4dc7;
+    --color-secondary-content: #160917;
+
+    --color-accent: #b081ff;
+    --color-accent-content: #10091c;
+
+    /* Couleurs neutres */
+    --color-neutral: #1f2940;
+    --color-neutral-content: #f4f6ff;
+
+    /* États */
+    --color-info: #62aaff;
+    --color-info-content: #081624;
+
+    --color-success: #60f6bf;
+    --color-success-content: #071b14;
+
+    --color-warning: #ffce71;
+    --color-warning-content: #261600;
+
+    --color-error: #ff7189;
+    --color-error-content: #260810;
 }

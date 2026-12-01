@@ -1,0 +1,228 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ course.name }} - CyberAcademy{% endblock %}
+
+{% block body %}
+    <section class="bg-base-100 py-8">
+        <div class="mx-auto max-w-7xl px-4">
+
+            {# FIL D'ARIANE #}
+            <div class="breadcrumbs mb-6 text-sm">
+                <ul>
+                    <li><a href="{{ path('app_home') }}">Accueil</a></li>
+                    <li><a href="{{ path('app_post') }}">Formations</a></li>
+                    <li>{{ course.name }}</li>
+                </ul>
+            </div>
+
+            {# PRÉSENTATION DE LA FORMATION #}
+            <div class="grid gap-6 lg:grid-cols-3">
+
+                {# IMAGE #}
+                <div class="relative lg:col-span-2">
+                    <img src="{{ asset('images/' ~ course.image) }}" alt="{{ course.name }}" class="h-72 w-full rounded-lg border border-base-300 object-cover sm:h-96">
+                    <span class="badge badge-primary absolute top-4 left-4">
+                        {{ course.category.name }}
+                    </span>
+                </div>
+
+                {# INFORMATIONS #}
+                <aside class="card border border-base-300 bg-base-200">
+                    <div class="card-body">
+                        <p class="text-xs font-bold uppercase text-primary">
+                            Formation // CyberAcademy
+                        </p>
+
+                        <h1 class="text-2xl font-bold">
+                            {{ course.name }}
+                        </h1>
+
+                        <p class="text-sm text-base-content/70">
+                            {{ course.smallDescription }}
+                        </p>
+
+                        <p class="mt-4 text-3xl font-bold">
+                            {{ course.price }} €
+                        </p>
+
+                        <a href="{{ path('app_post') }}" class="btn btn-primary">
+                            Retour aux formations
+                        </a>
+
+                        <div class="divider"></div>
+
+                        <dl class="space-y-3 text-sm">
+                            <div class="flex justify-between gap-4">
+                                <dt class="text-base-content/60">Durée</dt>
+                                <dd class="font-semibold">{{ course.duration }}</dd>
+                            </div>
+
+                            <div class="flex justify-between gap-4">
+                                <dt class="text-base-content/60">Catégorie</dt>
+                                <dd class="font-semibold">{{ course.category.name }}</dd>
+                            </div>
+
+                            <div class="flex justify-between gap-4">
+                                <dt class="text-base-content/60">Niveau</dt>
+                                <dd class="font-semibold" title="{{ course.level.prerequisites }}">{{ course.level.name }}</dd>
+                            </div>
+                        </dl>
+                    </div>
+                </aside>
+            </div>
+
+            {# ONGLETS DAISYUI #}
+            <div class="tabs tabs-border mt-10">
+
+                {# PROFIL #}
+                <input type="radio" name="course_tabs" class="tab" aria-label="Profil" checked="checked">
+                <div class="tab-content border border-base-300 bg-base-200 p-6">
+                    <h2 class="mb-4 text-xl font-bold">Présentation de la formation</h2>
+
+                    <p class="text-sm leading-7 text-base-content/70">
+                        Cette formation te permet de découvrir et de développer
+                        des compétences dans le domaine {{ course.category.name }}.
+                    </p>
+
+                    <div class="mt-6 grid gap-4 sm:grid-cols-2">
+                        <div class="rounded-lg border border-base-300 p-4">
+                            <p class="text-xs uppercase text-base-content/60">Domaine</p>
+                            <p class="mt-2 font-semibold">{{ course.category.name }}</p>
+                        </div>
+
+                        <div class="rounded-lg border border-base-300 p-4">
+                            <p class="text-xs uppercase text-base-content/60">Prérequis</p>
+                            <p class="mt-2 font-semibold">{{ course.level.prerequisites }}</p>
+                        </div>
+
+                        <div class="rounded-lg border border-base-300 p-4">
+                            <p class="text-xs uppercase text-base-content/60">Niveau</p>
+                            <p class="mt-2 font-semibold">{{ course.level.name }}</p>
+                        </div>
+
+                        <div class="rounded-lg border border-base-300 p-4">
+                            <p class="text-xs uppercase text-base-content/60">Durée</p>
+                            <p class="mt-2 font-semibold">{{ course.duration }} de formation</p>
+                        </div>
+                    </div>
+                </div>
+
+                {# DESCRIPTION #}
+                <input type="radio" name="course_tabs" class="tab" aria-label="Description">
+                <div class="tab-content border border-base-300 bg-base-200 p-6">
+                    <h2 class="mb-4 text-xl font-bold">Description & programme</h2>
+                    <p class="text-sm leading-7 text-base-content/70">
+                        {{ course.fullDescription }}
+                    </p>
+                    {% if course.program %}
+                        <a href="{{ asset('programs/' ~ course.program) }}" download class="btn btn-outline btn-primary mt-5">
+                            <i data-lucide="download" class="size-4" aria-hidden="true"></i>
+                            Télécharger le programme PDF
+                        </a>
+                    {% endif %}
+                </div>
+
+                {# COMMENTAIRES #}
+                <input type="radio" name="course_tabs" class="tab" aria-label="Commentaires">
+                <div class="tab-content border border-base-300 bg-base-200 p-6">
+                    <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+                        <h2 class="text-xl font-bold">Commentaires ({{ comments|length }})</h2>
+
+                        {% if averageRating is not null %}
+                            <div class="flex items-center gap-2">
+                                <div class="flex items-center gap-1" aria-label="Note moyenne : {{ averageRating }} sur 5">
+                                    {% for star in 1..5 %}
+                                        <i data-lucide="star" class="size-4 {{ star <= averageRating|round ? 'fill-current text-warning' : 'text-base-content/30' }}" aria-hidden="true"></i>
+                                    {% endfor %}
+                                </div>
+                                <span class="font-semibold text-primary">
+                                    {{ averageRating|number_format(1, ',', ' ') }}/5
+                                </span>
+                            </div>
+                        {% else %}
+                            <span class="text-sm text-base-content/60">Pas encore évaluée</span>
+                        {% endif %}
+                    </div>
+
+                    {% for comment in comments %}
+                        <article class="border-b border-base-300 py-5 first:pt-0 last:border-0 last:pb-0">
+                            <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
+                                <div>
+                                    <p class="font-semibold">{{ comment.user.firstName }} {{ comment.user.lastName }}</p>
+                                    <p class="text-xs text-base-content/60">{{ comment.createdAt|date('d/m/Y à H:i') }}</p>
+                                </div>
+
+                                <div class="flex items-center gap-1" aria-label="Note : {{ comment.rating }} sur 5">
+                                    {% for star in 1..5 %}
+                                        <i data-lucide="star" class="size-4 {{ star <= comment.rating ? 'fill-current text-warning' : 'text-base-content/30' }}" aria-hidden="true"></i>
+                                    {% endfor %}
+                                </div>
+                            </div>
+
+                            <p class="text-sm leading-relaxed text-base-content/80">{{ comment.content }}</p>
+                        </article>
+                    {% else %}
+                        <div class="py-8 text-center">
+                            <i data-lucide="message-square" class="mx-auto mb-3 size-8 text-base-content/40" aria-hidden="true"></i>
+                            <p class="text-base-content/70">Aucun commentaire disponible pour le moment.</p>
+                        </div>
+                    {% endfor %}
+                </div>
+
+                {# DONNER MON AVIS #}
+                <input type="radio" name="course_tabs" class="tab" aria-label="Mon avis">
+                <div class="tab-content border border-base-300 bg-base-200 p-6">
+                    {# FORMULAIRE DE COMMENTAIRE #}
+                    {% if commentForm %}
+                        {% if userComment and userComment.isDisabled %}
+                            <div role="alert" class="alert alert-warning mb-6 items-start">
+                                <i data-lucide="message-square-warning" class="size-5 shrink-0" aria-hidden="true"></i>
+
+                                <div>
+                                    <p class="font-semibold">Votre commentaire a été masqué</p>
+                                    <p class="mt-1 text-sm">
+                                        Un administrateur a masqué votre commentaire.
+                                        Merci de le reformuler en respectant les règles de CyberAcademy.
+                                        Votre avis restera masqué jusqu'à sa réactivation par un administrateur.
+                                    </p>
+                                </div>
+                            </div>
+                        {% endif %}
+
+                        <h3 class="mb-4 text-lg font-bold">
+                            {{ userComment and userComment.isDisabled ? 'Reformuler mon avis' : 'Donner mon avis' }}
+                        </h3>
+
+                        {{ form_start(commentForm, {'attr': {'class': 'space-y-4'}}) }}
+
+                        {{ form_row(commentForm.rating) }}
+                        {{ form_row(commentForm.content) }}
+                        <button type="submit" class="btn btn-primary">
+                            <i data-lucide="send" class="size-4" aria-hidden="true"></i>
+                            {{ userComment and userComment.isDisabled ? 'Envoyer mon avis corrigé' : 'Publier mon commentaire' }}
+                        </button>
+                        {{ form_end(commentForm) }}
+                        
+                    {% elseif hasComment %}
+                        <p class="text-sm text-base-content/70">
+                            Vous avez déjà publié un commentaire sur cette formation.
+                        </p>
+                    {% elseif not app.user %}
+                        <p class="mb-4 text-sm text-base-content/70">
+                            Connectez-vous pour donner votre avis sur cette formation.
+                        </p>
+
+                        <a href="{{ path('app_login') }}" class="btn btn-primary">
+                            <i data-lucide="log-in" class="size-4" aria-hidden="true"></i>
+                            Se connecter
+                        </a>
+                    {% else %}
+                        <p class="text-sm text-base-content/70">
+                            Vous n'avez pas l'autorisation de publier un commentaire.
+                        </p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

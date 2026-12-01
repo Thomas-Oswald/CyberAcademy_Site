@@ -1,0 +1,66 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion - CyberAcademy{% endblock %}
+
+{% block body %}
+<section class="bg-base-100 px-4 py-12">
+    <div class="card mx-auto max-w-md border border-base-300 bg-base-200">
+        <div class="card-body">
+
+            {# TITRE #}
+            <p class="text-sm font-bold uppercase text-primary">
+                Accès sécurisé // CyberAcademy
+            </p>
+
+            <h1 class="card-title mt-2 text-3xl">
+                {{ app.user ? 'Mon compte' : 'Se connecter' }}
+            </h1>
+
+            <p class="mb-4 text-sm text-base-content/70">
+                {{ app.user ? 'Bienvenue dans ton espace CyberAcademy.' : 'Connecte-toi pour accéder à ton espace membre.' }}
+            </p>
+
+            {# ERREUR DE CONNEXION #}
+            {% if error %}
+                <div class="alert alert-error" role="alert">
+                    {{ error.messageKey|trans(error.messageData, 'security') }}
+                </div>
+            {% endif %}
+
+            {# UTILISATEUR DÉJÀ CONNECTÉ #}
+            {% if app.user %}
+                <div class="alert">
+                    Connecté en tant que {{ app.user.userIdentifier }}.
+                    <a href="{{ path('app_logout') }}" class="link">Déconnexion</a>
+                </div>
+            {% else %}
+
+            {# FORMULAIRE DE CONNEXION #}
+            <form method="post" class="space-y-4">
+
+                <div>
+                    <label for="username" class="mb-2 block text-sm font-semibold">
+                        Adresse e-mail
+                    </label>
+                    <input type="email" value="{{ last_username }}" name="_username" id="username" class="input w-full" autocomplete="email" required autofocus>
+                </div>
+
+                <div>
+                    <label for="password" class="mb-2 block text-sm font-semibold">
+                        Mot de passe
+                    </label>
+                    <input type="password" name="_password" id="password" class="input w-full" autocomplete="current-password" required>
+                </div>
+
+                {# PROTECTION CSRF #}
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+                <button type="submit" class="btn btn-primary w-full">
+                    Se connecter
+                </button>
+            </form>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription - CyberAcademy{% endblock %}
+
+{% block body %}
+    <section class="bg-base-100 px-4 py-12">
+        <div class="card mx-auto max-w-lg border border-base-300 bg-base-200">
+            <div class="card-body">
+
+                {# TITRE #}
+                <p class="text-sm font-bold uppercase text-primary">
+                    Rejoindre l'académie // CyberAcademy
+                </p>
+
+                <h1 class="card-title mt-2 text-3xl">
+                    Créer mon compte
+                </h1>
+
+                <p class="mb-4 text-sm text-base-content/70">
+                    Inscris-toi pour rejoindre l'académie.
+                </p>
+
+                {# FORMULAIRE #}
+                {{ form_errors(registrationForm) }}
+                {{ form_start(registrationForm) }}
+
+                <div class="grid gap-4 sm:grid-cols-2">
+                    <div>
+                        {{ form_label(registrationForm.firstName) }}
+                        {{ form_widget(registrationForm.firstName, {'attr': {'class': 'input w-full mt-2'}}) }}
+                        {{ form_errors(registrationForm.firstName) }}
+                    </div>
+
+                    <div>
+                        {{ form_label(registrationForm.lastName) }}
+                        {{ form_widget(registrationForm.lastName, {'attr': {'class': 'input w-full mt-2'}}) }}
+                            {{ form_errors(registrationForm.lastName) }}
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    {{ form_label(registrationForm.email, 'Adresse e-mail') }}
+                    {{ form_widget(registrationForm.email, {'attr': {'class': 'input w-full mt-2'}}) }}
+                    {{ form_errors(registrationForm.email) }}
+                </div>
+
+                 {# MOT DE PASSE #}
+                <div class="mt-4">
+                    {{ form_label(registrationForm.plainPassword.first) }}
+                    {{ form_widget(registrationForm.plainPassword.first, {'attr': {'class': 'input w-full mt-2'}}) }}
+                    {{ form_errors(registrationForm.plainPassword.first) }}
+                </div>
+
+                {# CONFIRMATION #}
+                <div class="mt-4">
+                    {{ form_label(registrationForm.plainPassword.second) }}
+                    {{ form_widget(registrationForm.plainPassword.second, {'attr': {'class': 'input w-full mt-2'}}) }}
+                    {{ form_errors(registrationForm.plainPassword.second) }}
+                    {{ form_errors(registrationForm.plainPassword) }}
+                </div>
+
+                <div class="mt-4">
+                    {{ form_label(registrationForm.imageFile) }}
+                    {{ form_widget(registrationForm.imageFile, {
+                        'attr': {'class': 'file-input w-full mt-2'}
+                    }) }}
+                    {{ form_errors(registrationForm.imageFile) }}
+                </div>
+
+                <div class="mt-4">
+                    <div class="flex items-center gap-2">
+                        {{ form_widget(registrationForm.agreeTerms, {'attr': {'class': 'checkbox checkbox-primary'}}) }}
+                        {{ form_label(registrationForm.agreeTerms, "J'accepte les conditions d'utilisation") }}
+                    </div>
+                    {{ form_errors(registrationForm.agreeTerms) }}
+                </div>
+
+                <button type="submit" class="btn btn-primary mt-6 w-full">
+                    Créer mon compte
+                </button>
+
+                {{ form_end(registrationForm) }}
+
+                <p class="mt-4 text-center text-sm text-base-content/70">
+                    Déjà membre ?&nbsp;
+                    <a href="{{ path('app_login') }}" class="font-bold text-primary hover:underline">
+                        Se connecter
+                    </a>
+                </p>
+
+            </div>
+        </div>
+    </section>
+{% endblock %}
