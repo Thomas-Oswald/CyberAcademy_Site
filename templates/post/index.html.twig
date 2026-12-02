@@ -50,11 +50,15 @@
                     <h2 class="mb-4 text-sm font-bold uppercase">Niveaux</h2>
 
                     <div class="space-y-3">
-                        {% for level in ['Débutant', 'Intermédiaire', 'Avancé'] %}
+                        {% for level in availableLevels %}
                             <label class="flex cursor-pointer items-center gap-3 text-sm text-base-content/70">
-                                <input type="checkbox" name="levels[]" value="{{ level }}" class="checkbox checkbox-primary checkbox-sm" {{ level in selectedLevels ? 'checked' : '' }}>
-                                {{ level }}
+                                <input type="checkbox" name="levels[]" value="{{ level.name }}" class="checkbox checkbox-primary checkbox-sm" {{ level.name in selectedLevels ? 'checked' : '' }}>
+                                {{ level.name }}
                             </label>
+                        {% else %}
+                            <p class="text-sm text-base-content/60">
+                                Aucun niveau disponible.
+                            </p>
                         {% endfor %}
                     </div>
 

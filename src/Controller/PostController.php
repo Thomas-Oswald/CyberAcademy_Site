@@ -14,7 +14,7 @@ use App\Repository\CommentRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use App\Entity\Course;
 use App\Repository\CategoryRepository;
-
+use App\Repository\LevelRepository;
 
 final class PostController extends AbstractController
 {
@@ -23,7 +23,8 @@ final class PostController extends AbstractController
     public function index(
         Request $request,
         CourseRepository $repository,
-        CategoryRepository $categoryRepository
+        CategoryRepository $categoryRepository,
+        LevelRepository $levelRepository
     ): Response {
         // Récupérer toutes les formations publiées avec leurs relations.
         $publishedCourses = $repository->findPublishedWithRelations();
@@ -93,6 +94,7 @@ final class PostController extends AbstractController
         return $this->render('post/index.html.twig', [
             'courses' => $courses,
             'categories' => $categories,
+            'availableLevels' => $levelRepository->findBy([], ['name' => 'ASC']),
             'selectedCategory' => $selectedCategory,
             'selectedLevels' => $levels,
             'search' => $search,
