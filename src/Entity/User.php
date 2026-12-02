@@ -12,12 +12,13 @@ use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\HttpFoundation\File\File;
 use Vich\UploaderBundle\Mapping\Attribute as Vich;
 use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\Security\Core\User\EquatableInterface;
 
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\UniqueConstraint(name: 'UNIQ_IDENTIFIER_EMAIL', fields: ['email'])]
 #[UniqueEntity(fields: ['email'], message: 'Il existe déjà un compte avec cet email')]
 #[Vich\Uploadable]
-class User implements UserInterface, PasswordAuthenticatedUserInterface
+class User implements UserInterface, PasswordAuthenticatedUserInterface, EquatableInterface
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -148,20 +149,54 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
-    /**
-     * Ensure the session doesn't contain actual password hashes by CRC32C-hashing them, as supported since Symfony 7.3.
-     */
+
     public function __serialize(): array
     {
         $data = (array) $this;
 
-        // Exclure le fichier temporaire de la session
         unset($data["\0" . self::class . "\0imageFile"]);
 
         $data["\0" . self::class . "\0password"] = hash('crc32c', $this->password);
 
         return $data;
     }
+
+
+    public function isEqualTo(UserInterface $user): bool
+    {
+        if (!$user instanceof self || $user->isDisabled()) {
+            return false;
+        }
+
+        // Vérifier que l'identité du compte n'a pas changé.
+        if ($this->getUserIdentifier() !== $user->getUserIdentifier()) {
+            return false;
+        }
+
+        // Invalider la session si les rôles ont changé.
+        $sessionRoles = $this->getRoles();
+        $databaseRoles = $user->getRoles();
+
+        sort($sessionRoles);
+        sort($databaseRoles);
+
+        if ($sessionRoles !== $databaseRoles) {
+            return false;
+        }
+
+        // Conserver la vérification des mots de passe existante.
+        $sessionPassword = $this->getPassword();
+        $databasePassword = $user->getPassword();
+
+        if ($sessionPassword === $databasePassword) {
+            return true;
+        }
+
+        return $sessionPassword !== null
+            && strlen($sessionPassword) === 8
+            && hash('crc32c', $databasePassword ?? '') === $sessionPassword;
+    }
+
 
     public function getFirstName(): ?string
     {
