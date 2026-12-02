@@ -108,8 +108,6 @@ Ces identifiants sont destinés uniquement à l'environnement de développement 
 | **ADMIN** | `john.doe@example.test` | `Test1234!` |
 | **USER** | `jane.doe@example.test` | `TEST1234!` |
 
-**Important :** les comptes SUPER_ADMIN et ADMIN sont créés par les fixtures. Le compte USER `jane.doe@example.test` doit être créé manuellement avec le mot de passe indiqué, car les fixtures génèrent des utilisateurs avec des adresses aléatoires.
-
 ### SUPER_ADMIN — Super administrateur
 
 Dispose de tous les accès administratifs. Il peut gérer les formations, les actualités, les commentaires et les utilisateurs, ainsi que promouvoir ou rétrograder les administrateurs.
