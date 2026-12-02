@@ -115,18 +115,30 @@
                                 Contact
                             </a>
                         </li>
+                        
                         {% if app.user %}
                             <li class="border-t border-[#273149] pt-3 min-[720px]:hidden">
                                 <a href="{{ path('app_profile') }}" class="py-3 text-white">
                                     Mon profil
                                 </a>
                             </li>
+
+                            {% if is_granted('ROLE_ADMIN') %}
+                                <li class="min-[720px]:hidden">
+                                    <a href="{{ path('app_admin_dashboard') }}" class="flex items-center gap-2 py-3 text-white" data-turbo="false">
+                                        <i data-lucide="shield-check" class="size-4" aria-hidden="true"></i>
+                                        Administration
+                                    </a>
+                                </li>
+                            {% endif %}
+
                             <li class="min-[720px]:hidden">
                                 <a href="{{ path('app_logout') }}" class="py-3 text-[#f344b4]">
                                     Déconnexion
                                 </a>
                             </li>
                         {% else %}
+
                             <li class="border-t border-[#273149] pt-3 min-[720px]:hidden">
                                 <a href="{{ path('app_login') }}" class="py-3 text-white">
                                     Connexion
