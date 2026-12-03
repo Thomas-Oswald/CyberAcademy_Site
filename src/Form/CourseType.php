@@ -69,6 +69,7 @@ class CourseType extends AbstractType
             ])
             ->add('duration', TextType::class, [
                 'label' => 'Durée (en heures)',
+                'help' => 'Saisissez uniquement un nombre, par exemple 12.',
                 'invalid_message' => 'Veuillez saisir un nombre d’heures valide.',
                 'attr' => [
                     'class' => 'input w-full',
